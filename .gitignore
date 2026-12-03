@@ -1,0 +1,43 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env*
+!.env.example
+public/assets/
+src/content/assets.generated.json
+tmp/
+.DS_Store
+npm-debug.log*
+
+# Local agent and editor settings
+.claude/
+.mcp.json
+
+# Working notes and AI-agent files that stay on each person's machine. AGENTS.md and CLAUDE.md are the shared
+# project guide and are kept.
+agent.md
+CLAUDE.local.md
+.agents/
+.codex/
+.cursor/
+.windsurf/
+.gemini/
+.github/copilot-instructions.md
+skills/
+**/SKILL.md
+HANDOFF*.md
+NOTES*.md
+TODO*.md
+*.log
+*.docx
+*.xlsx
+*.pptx
+blueprint/
+blueprint-v2/
+docs/*
+!docs/THIRD_PARTY_NOTICES.md
+!docs/licenses/
+
+.vercel

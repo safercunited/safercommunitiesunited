@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* Colour tokens by role (docs/DESIGN_SPEC.md §2). "explicit" values are written in the
+   blueprint (TXT:44); "estimate" values are sampled from the reference screenshots. */
+:root {
+  color-scheme: light;
+  --cream: #f7f4ee;          /* explicit: warm white page background */
+  --charcoal: #282a2b;       /* explicit: text */
+  --burgundy: #7a263a;       /* explicit: buttons, accents */
+  --alert-bg: #fceaea;       /* explicit: Home warning panel */
+  --alert-red: #e51c17;      /* explicit: Home emphasis */
+  --white: #ffffff;          /* explicit: header background */
+  --header-border: #d8d4cc;  /* estimate: p017 */
+  --menu-divider: #e6e4e0;   /* estimate: p079 */
+  --footer-bg: #01244a;      /* estimate: p023 navy */
+  --footer-text: #e3eef7;    /* estimate: p023 */
+  --footer-divider: #48617c; /* estimate: p023 */
+  --overlay: rgb(0 0 0 / 0.28); /* estimate: p262 dimmed page */
+  --background: var(--cream);
+  --foreground: var(--charcoal);
+  --ring: var(--burgundy);
+  --header-height: 5.375rem; /* 86 px + 1 px border at 1536 (p017) */
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-charcoal: var(--charcoal);
+  --color-burgundy: var(--burgundy);
+  --color-alert-bg: var(--alert-bg);
+  --color-alert-red: var(--alert-red);
+  --color-white: var(--white);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-merriweather);
+}
+
+@layer base {
+  html { scroll-padding-top: calc(var(--header-height) + 1.5rem); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-inter), sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-merriweather), Georgia, serif; text-wrap: pretty; }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  [id] { scroll-margin-top: calc(var(--header-height) + 1.5rem); }
+}
+
+@layer components {
+  .skip-link { position: fixed; left: 1rem; top: -10rem; z-index: 60; padding: 0.875rem 1.125rem; border: 2px solid var(--charcoal); background: var(--white); color: var(--charcoal); font-weight: 600; }
+  .skip-link:focus { top: 1rem; }
+  .wordmark { display: inline-flex; flex-shrink: 0; }
+  .wordmark img { display: block; height: auto; }
+
+  /* Header — desktop 1536 (p017): 86 px row, 81 px side margins, nav gap 30 px. */
+  .site-header { position: sticky; top: 0; z-index: 40; background: var(--white); border-bottom: 1px solid var(--header-border); }
+  .header-row { display: flex; height: 5.375rem; align-items: center; width: min(100% - 4.25rem, 85.875rem); margin-inline: auto; }
+  .header-wordmark img { width: 229px; }
+  .desktop-navigation { display: flex; align-items: center; gap: 1.78rem; margin-left: auto; }
+  .header-link { position: relative; display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0; border: 0; background: none; font: inherit; font-size: 0.9375rem; color: var(--charcoal); white-space: nowrap; }
+  /* Current page: medium weight, no underline (p017 Home, p026 Issues, p048 Roads). */
+  /* Current page: medium weight + burgundy underline (1A, D-025). Hover grows an underline from the centre and the
+     current-page underline slides between items on navigation (D-028); both are 2 px, 6 px under the text. */
+  .header-link { transition: color 200ms ease, font-weight 200ms ease; }
+  .header-link.is-active { font-weight: 500; }
+  .header-link::after { position: absolute; left: 0; right: 0; bottom: 0.5625rem; height: 2px; background: var(--burgundy); content: ""; transform: scaleX(0); transition: transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .header-link:not(.is-active):hover::after { transform: scaleX(1); }
+  .header-indicator { position: absolute; left: 0; right: 0; bottom: 0.5625rem; height: 2px; background: var(--burgundy); view-transition-name: nav-indicator; }
+  .header-search { display: inline-flex; margin-left: 0.25rem; color: var(--charcoal); }
+  .header-search svg { width: 1.25rem; height: 1.25rem; }
+  .header-cta { display: inline-flex; height: 2.875rem; align-items: center; margin-left: 6.5rem; padding-inline: 1.3125rem; border-radius: 3px; background: var(--burgundy); color: var(--white); font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
+  .header-cta:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .menu-button, .mobile-navigation { display: none; }
+
+  /* Footer F1 — desktop 1536 (p023): single 74 px row, 60 px side margins. */
+  .site-footer { --footer-gap: 1.5rem; background: var(--footer-bg); color: var(--footer-text); }
+  .footer-row { display: flex; min-height: 4.625rem; align-items: center; width: min(100% - 4.25rem, 88.5rem); margin-inline: auto; padding-block: 0.9375rem; }
+  .footer-brand { display: flex; align-items: center; gap: var(--footer-gap); }
+  .footer-wordmark img { width: 182px; }
+  .footer-tagline { max-width: calc(15rem + var(--footer-gap) + 1px); margin: 0; padding-left: var(--footer-gap); border-left: 1px solid var(--footer-divider); font-size: 0.875rem; line-height: 1.55; }
+  .footer-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; margin-left: auto; }
+  .footer-link { display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0; border: 0; background: none; font: inherit; font-size: 0.75rem; font-weight: 600; color: var(--footer-text); }
+  .footer-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .footer-actions { display: flex; align-items: center; gap: var(--footer-gap); margin-left: 3.25rem; }
+  .footer-social { display: flex; align-items: center; gap: 1.4375rem; margin: 0; padding: 0 var(--footer-gap) 0 0; border-right: 1px solid var(--footer-divider); list-style: none; }
+  .footer-social li { display: flex; height: 2.25rem; align-items: center; }
+  .footer-social svg { width: 1.375rem; height: 1.375rem; color: var(--white); }
+  .footer-social li:last-child svg { width: 1.625rem; }
+  .footer-subscribe { display: inline-flex; height: 2.3125rem; align-items: center; padding-inline: 0.9375rem; border: 1px solid var(--footer-text); border-radius: 3px; background: none; font: inherit; font-size: 0.8125rem; font-weight: 600; color: var(--white); white-space: nowrap; }
+  .footer-subscribe:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .site-footer :focus-visible { outline-color: var(--white); }
+
+  /* "Not available yet" notice (p262, 1800 px canvas; sizes estimated at 1500 px). */
+  .notice-overlay { position: fixed; inset: 0; z-index: 50; background: var(--overlay); }
+  .notice-panel { position: fixed; top: 50%; left: 50%; z-index: 51; width: min(100% - 2rem, 51.5625rem); min-height: 12.3rem; padding: 3.5rem 2.875rem 3rem; border-top: 4px solid var(--burgundy); background: var(--cream); color: var(--charcoal); transform: translate(-50%, -50%); }
+  .notice-title { margin: 0; font-family: var(--font-merriweather), Georgia, serif; font-size: clamp(1.75rem, 4vw, 2.3125rem); line-height: 1.2; font-weight: 700; }
+  .notice-close { position: absolute; top: 0.75rem; right: 0.75rem; display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border: 0; background: none; color: var(--charcoal); }
+  .notice-close svg { width: 1.125rem; height: 1.125rem; }
+}
+
+/* User-requested navigation motion; keep images/layout geometry unchanged. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+/* First page: closing space between the map comparison and the footer (D-037). */
+#nimby-map { padding-bottom: 3.5rem; }
+/* The header gets its own layer so the fading page content never paints over it. */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+::view-transition-group(.page-crossfade) { animation: none; }
+::view-transition-old(.page-crossfade) { animation: page-fade-out 140ms ease-out both; }
+::view-transition-new(.page-crossfade) { animation: page-fade-in 220ms ease-out both; }
+::view-transition-group(nav-indicator) { animation-duration: 380ms; animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1); }
+::view-transition-old(nav-indicator), ::view-transition-new(nav-indicator) { animation: none; height: 100%; }
+@keyframes page-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes page-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .header-link, .header-link::after { transition: none; }
+}
+
+/* Footer below 1400 px — tablet layout (p087): brand row, links row, actions right-aligned. */
+@media (max-width: 87.499rem) {
+  .footer-row { flex-wrap: wrap; row-gap: 0.75rem; padding-block: 1.75rem 1.5rem; }
+  .footer-brand { flex-basis: 100%; }
+  .footer-links { flex-basis: 100%; margin-left: 0; column-gap: 1.25rem; }
+  .footer-actions { margin-left: auto; }
+}
+
+/* Header below 1200 px — Menu button replaces the desktop navigation (p082, p088, p079). */
+@media (max-width: 74.999rem) {
+  :root { --header-height: 4.75rem; }
+  .header-row { height: 4.75rem; }
+  .header-wordmark img { width: 204px; }
+  .desktop-navigation, .header-cta { display: none; }
+  .menu-button { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin-left: auto; padding: 0; border: 0; background: none; font: inherit; font-size: 0.9375rem; color: var(--charcoal); }
+  .menu-icon { width: 1.1875rem; height: 0.8125rem; }
+  .mobile-navigation { display: block; max-height: calc(100dvh - var(--header-height)); overflow-y: auto; border-top: 1px solid var(--header-border); background: var(--white); }
+  .mobile-nav-list, .mobile-nav-list ul { margin: 0; padding: 0; list-style: none; }
+  .mobile-nav-list { width: min(100% - 4.25rem, 85.875rem); margin-inline: auto; }
+  .mobile-nav-link { display: flex; width: 100%; min-height: 2.75rem; align-items: center; padding: 0; border: 0; border-bottom: 1px solid var(--menu-divider); background: none; font: inherit; font-size: 1rem; color: var(--charcoal); text-align: left; }
+  .mobile-nav-link.is-nested { padding-left: 1rem; }
+  .mobile-nav-link[aria-current="page"] { font-weight: 500; }
+  .mobile-cta { display: flex; width: min(100% - 4.25rem, 85.875rem); height: 2.875rem; align-items: center; justify-content: center; margin: 2rem auto 1.4375rem; border-radius: 3px; background: var(--burgundy); color: var(--white); font-size: 1rem; }
+}
+
+/* Phone below 640 px (p088, p093). */
+@media (max-width: 39.999rem) {
+  :root { --header-height: 4.5rem; }
+  .header-row, .mobile-nav-list, .mobile-cta, .footer-row { width: calc(100% - 2.875rem); }
+  .header-row { height: 4.5rem; }
+  .header-wordmark img { width: 193px; }
+  .menu-button { font-size: 0.875rem; }
+  .footer-row { padding-block: 2.25rem 2rem; row-gap: 1.25rem; }
+  .footer-brand { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .footer-tagline { max-width: 17rem; padding-left: 0; border-left: 0; }
+  .footer-links { row-gap: 0; }
+  .footer-actions { flex-wrap: wrap; row-gap: 1rem; margin-left: 0; }
+}
+
+/* D-040: Growth pages (walkthrough p. 26–31): bright red Get Involved button and footer F3 with
+   Quick Links, Key Issues, Connect and a Get Involved button. Measurements estimated from the 1536 px walkthrough. */
+.site-header.is-growth .header-cta { min-width: 12.75rem; justify-content: center; background: #e30f0f; font-size: 1.125rem; font-weight: 500; }
+.site-header.is-growth .header-indicator, .site-header.is-growth .header-link::after { background: #e3221c; }
+.site-header.is-growth .mobile-cta { background: #e30f0f; }
+.site-footer.is-f3 { color: #dce6f2; }
+.f3-row { display: flex; align-items: flex-start; width: min(100% - 7.125rem, 88.5rem); margin-inline: auto; padding-block: 1.75rem 1.5rem; }
+.f3-brand { flex: none; width: 27.5rem; }
+.f3-brand .footer-wordmark img { width: 218px; }
+.f3-brand p { margin: 0.625rem 0 0; font-size: 0.9375rem; line-height: 1.3; color: #c9d6e6; }
+.f3-groups { display: flex; }
+.f3-group { padding: 0 3.625rem; border-left: 1px solid var(--footer-divider); }
+.f3-group.is-issues { padding-right: 2.25rem; }
+.f3-group ul { margin: 0.375rem 0 0; padding: 0; list-style: none; }
+.f3-title { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--white); }
+.f3-link { display: inline-block; padding: 0; border: 0; background: none; font: inherit; font-size: 0.8125rem; line-height: 1.2rem; color: #dce6f2; }
+.f3-group.is-issues .f3-link { font-size: 0.75rem; line-height: 1.25rem; }
+.f3-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.f3-social { display: flex; gap: 1.125rem; margin: 0.625rem 0 0; padding: 0; list-style: none; color: var(--white); }
+.f3-social svg { width: 1.25rem; height: 1.25rem; }
+.f3-cta { display: inline-flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0 0 auto; padding: 0.75rem 2.25rem; border: 1px solid #ff5a4d; border-radius: 4px; background: #e30f0f; font-size: 1.1875rem; font-weight: 500; color: var(--white); white-space: nowrap; }
+.f3-cta svg { width: 1.25rem; height: 1.25rem; }
+.f3-cta:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 79.999rem) {
+  .f3-row { flex-wrap: wrap; row-gap: 1.75rem; width: calc(100% - 4rem); }
+  .f3-brand { width: 100%; }
+  .f3-group:first-child { padding-left: 0; border-left: 0; }
+  .f3-cta { margin-top: 0.5rem; }
+}
+@media (max-width: 39.999rem) {
+  .f3-row { width: calc(100% - 2.875rem); flex-direction: column; }
+  .f3-groups { flex-direction: column; row-gap: 1.5rem; }
+  .f3-group, .f3-group.is-issues { padding: 0; border-left: 0; }
+  .f3-cta { margin-left: 0; }
+}
+.f3-brand p { max-width: 15.5rem; }
+@media (min-width: 80rem) { .f3-brand { flex: 0 1 27.5rem; width: auto; min-width: 16rem; } }

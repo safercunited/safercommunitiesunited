@@ -1,0 +1,534 @@
+/* Roads & Safety (S4). Measurements are estimates from references p051–p071 (1536 px) and the
+   downscaled map-area reference p062 (556 px, scaled ×2.76). Recorded in docs/DESIGN_SPEC.md §5. */
+
+.rd-page { background: var(--cream); color: var(--charcoal); }
+.rd-wrap { width: min(100% - 10rem, 86rem); margin-inline: auto; }
+.rd-wide { width: min(100% - 8.75rem, 87.5rem); margin-inline: auto; }
+.rd-section { padding-block: 1.5rem 2.25rem; scroll-margin-top: 0; }
+.rd-break { display: inline; }
+.rd-crumbs { display: flex; flex-wrap: wrap; gap: 0.875rem; margin: 0; font-size: 0.8125rem; line-height: 1.25rem; letter-spacing: 0.04em; color: #3d3b38; }
+.rd-crumbs a:hover { text-decoration: underline; }
+.rd-kicker { display: flex; align-items: center; gap: 1.1875rem; margin: 0.75rem 0 0; font-size: 1.5rem; line-height: 1.875rem; letter-spacing: 0.01em; color: var(--burgundy); }
+.rd-kicker-icon { display: flex; flex: none; width: 4rem; height: 4rem; align-items: center; justify-content: center; border-radius: 50%; color: var(--white); }
+.rd-kicker-icon svg { width: 2rem; height: 2rem; }
+.rd-kicker.is-street-lighting .rd-kicker-icon { background: #b8281c; }
+.rd-kicker.is-gunn-highway .rd-kicker-icon { background: #0b2a5b; }
+.rd-kicker.is-walking-biking-crossings .rd-kicker-icon { background: #0f6f7f; }
+.rd-kicker.is-emergency-access .rd-kicker-icon { background: #f2a516; }
+.rd-kicker.is-records .rd-kicker-icon { background: #0b2a5b; }
+.rd-kicker.is-frameworks .rd-kicker-icon { width: 3.625rem; height: 3.625rem; background: #0b2a5b; }
+.rd-kicker.is-gunn-highway, .rd-kicker.is-walking-biking-crossings, .rd-kicker.is-records { font-weight: 700; letter-spacing: -0.02em; color: var(--charcoal); }
+.rd-kicker.is-walking-biking-crossings { font-size: 1.1875rem; }
+.rd-kicker.is-emergency-access { font-size: 1.1875rem; font-weight: 700; }
+.rd-kicker.is-records { font-size: 1.5rem; }
+.rd-kicker.is-frameworks { font-size: 1.125rem; font-weight: 700; }
+.rd-kicker-number { color: #c8241b; }
+.rd-kicker.is-street-lighting .rd-kicker-number, .rd-kicker.is-emergency-access .rd-kicker-number, .rd-kicker.is-frameworks .rd-kicker-number { color: inherit; }
+.rd-title { margin: 1.25rem 0 0; font-size: 3.25rem; line-height: 3.25rem; font-weight: 700; letter-spacing: -0.035em; }
+.rd-title .is-accent { color: var(--burgundy); }
+.rd-gunn .rd-title .is-accent { color: #137f86; }
+.rd-question { margin: 1.25rem 0 0; font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+.rd-intro { margin: 0.75rem 0 0; font-size: 1.25rem; line-height: 1.8125rem; }
+.rd-intro strong { font-weight: 700; }
+.rd-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 48.75rem); align-items: start; gap: 2.25rem; }
+.rd-hero-image { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+/* Three cards per section. */
+.rd-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.125rem; margin-top: 1.3125rem; }
+.rd-card { padding: 1.125rem 1.25rem 1.25rem; border: 1px solid #e4dfd6; border-radius: 6px; background: var(--white); }
+.rd-cards.is-tinted .rd-card.is-rule { background: #fdf4f2; }
+.rd-cards.is-tinted .rd-card.is-table { background: #f3faf9; }
+.rd-cards.is-tinted .rd-card.is-matters { background: #fffaf0; }
+.rd-gunn .rd-card { border-top: 4px solid; }
+.rd-gunn .rd-card.is-rule { border-top-color: #cf3a36; }
+.rd-gunn .rd-card.is-table { border-top-color: #1b8591; }
+.rd-gunn .rd-card.is-matters { border-top-color: #dfa52d; }
+.rd-card-head { display: flex; align-items: center; gap: 1rem; }
+.rd-card-head.is-split { align-items: flex-start; }
+.rd-card-icon { display: flex; flex: none; width: 3.75rem; height: 3.75rem; align-items: center; justify-content: center; border-radius: 50%; color: var(--white); }
+.rd-card-icon svg { width: 1.75rem; height: 1.75rem; }
+.rd-card-icon.is-red { background: #de2a1c; }
+.rd-card-icon.is-teal { background: #0f7183; }
+.rd-card-icon.is-orange { background: #f3a11c; }
+.rd-card-title { margin: 0; font-family: var(--font-inter), sans-serif; font-size: 1.125rem; line-height: 1.5rem; font-weight: 700; letter-spacing: -0.01em; color: #9b2335; }
+.rd-gunn .rd-card.is-rule .rd-card-title { color: #c8241b; }
+.rd-gunn .rd-card.is-table .rd-card-title { color: #137f86; }
+.rd-gunn .rd-card.is-matters .rd-card-title { color: #8a5d00; } /* U-4: AA contrast */
+.rd-walking .rd-card.is-rule .rd-card-title { color: #c8241b; }
+.rd-walking .rd-card.is-table .rd-card-title { color: #0f6f7f; }
+.rd-walking .rd-card.is-matters .rd-card-title { color: #8a5d00; } /* U-4: AA contrast */
+.rd-card-text { margin: 1rem 0 0; font-size: 1rem; line-height: 1.5rem; }
+.rd-card-text.is-indented { padding-left: 4.75rem; }
+.rd-gunn .rd-card-text, .rd-gunn .rd-card-lead { font-size: 1.25rem; line-height: 1.75rem; }
+.rd-card-text.is-ruled { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e6ddd7; }
+.rd-card-text.is-ruled-bottom { padding-bottom: 1.25rem; border-bottom: 1px solid #ece4d5; font-size: 1.0625rem; }
+.rd-card-lead { margin: 1rem 0 0; font-size: 1.1875rem; line-height: 1.625rem; font-weight: 700; letter-spacing: -0.02em; }
+.rd-gunn .rd-card-lead { margin-top: 0.5rem; }
+.rd-gunn .rd-card-head.is-split .rd-card-text { margin-top: 0.5rem; }
+.rd-card-note { margin: 0.875rem 0 0; font-size: 0.8125rem; text-align: right; color: #5a5650; }
+.rd-text-link { display: inline-block; margin-top: 1rem; font-size: 1rem; line-height: 1.375rem; color: #6f1c2b; text-decoration: underline; text-underline-offset: 3px; }
+.rd-text-link.is-strong { font-weight: 600; color: var(--charcoal); }
+.rd-quote { margin: 1.125rem 0 0; padding: 1rem 1.25rem 0.75rem; border-left: 3px solid #8c2633; background: #f2eee6; }
+.rd-quote p { margin: 0; font-family: var(--font-merriweather), Georgia, serif; font-size: 1.1875rem; line-height: 1.6875rem; letter-spacing: -0.01em; }
+.rd-quote footer { margin-top: 0.625rem; font-size: 0.8125rem; text-align: right; color: #4b4844; }
+.rd-quote.is-large p { font-size: 1.5rem; line-height: 1.9375rem; }
+.rd-icon-list { display: grid; gap: 0.5rem; margin: 1rem 0 0; padding: 0 0 0 0.875rem; list-style: none; }
+.rd-icon-list li { display: flex; align-items: center; gap: 1.5rem; font-size: 1rem; line-height: 1.375rem; }
+.rd-emergency .rd-icon-list { gap: 0.875rem; }
+.rd-emergency .rd-icon-list li, .rd-emergency .rd-card-text { font-size: 1.1875rem; line-height: 1.8125rem; }
+.rd-icon-list span { display: flex; flex: none; width: 2.875rem; height: 2.875rem; align-items: center; justify-content: center; border: 2px solid #c9d0dc; border-radius: 50%; color: #0b2a5b; }
+.rd-icon-list svg { width: 1.375rem; height: 1.375rem; }
+.rd-callout { display: flex; align-items: center; gap: 1.25rem; margin: 1.25rem 0 0; padding: 1.125rem 1.25rem; background: #f2ede4; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+.rd-emergency .rd-callout { font-size: 1.1875rem; line-height: 1.75rem; }
+.rd-walking .rd-callout { background: none; padding-inline: 0; }
+.rd-callout span { display: flex; flex: none; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border: 2px solid #f3a11c; border-radius: 50%; color: #f3a11c; }
+.rd-callout svg { width: 1.25rem; height: 1.25rem; }
+
+/* Evidence block below the cards. */
+.rd-evidence { margin-top: 1.5rem; padding: 1.75rem 2.125rem 0; border-top: 2px solid #8c2633; }
+.rd-evidence-title { margin: 0 0 1.5rem; font-family: var(--font-merriweather), Georgia, serif; font-size: 2.125rem; line-height: 2.5rem; font-weight: 800; font-stretch: 90%; letter-spacing: 0; color: #8a2433; }
+.rd-evidence-text { margin: 0; font-size: 1.375rem; line-height: 2.125rem; }
+.rd-evidence-source { margin: 1.875rem 0 0; font-size: 1rem; line-height: 1.5625rem; color: #555; }
+.rd-evidence-link { margin: 1.125rem 0 0; }
+.rd-evidence-link a { font-size: 1.125rem; font-weight: 600; color: #8a2433; }
+.rd-evidence-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Topic navigation under sections 01–04. */
+.rd-nav { margin-top: 3rem; }
+.rd-nav ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; overflow: hidden; border: 1px solid #e4dfd6; border-radius: 4px; background: var(--white); list-style: none; }
+.rd-nav li + li { border-left: 1px solid #ebe6dd; }
+.rd-nav-link { display: flex; height: 100%; min-height: 5.6875rem; align-items: center; gap: 1.125rem; padding: 0.75rem 1.25rem 0.75rem 1rem; }
+.rd-nav-link.is-current { background: #f1e4e2; }
+.rd-nav-icon { display: flex; flex: none; width: 3.625rem; height: 3.625rem; align-items: center; justify-content: center; border-radius: 50%; color: var(--white); }
+.rd-nav-icon svg { width: 1.75rem; height: 1.75rem; }
+.rd-nav-link.is-street-lighting .rd-nav-icon { background: #de2a1c; }
+.rd-nav-link.is-gunn-highway .rd-nav-icon { background: #0b2a5b; }
+.rd-nav-link.is-walking-biking-crossings .rd-nav-icon { background: #0f6f7f; }
+.rd-nav-link.is-emergency-access .rd-nav-icon { background: #f3a11c; }
+.rd-nav-text { display: flex; flex: 1; flex-direction: column; font-family: var(--font-merriweather), Georgia, serif; font-size: 1.125rem; line-height: 1.375rem; }
+.rd-nav-number { font-family: var(--font-inter), sans-serif; font-weight: 700; color: #8a2433; }
+.rd-nav-arrow { display: flex; color: #8a2433; }
+.rd-nav-arrow svg { width: 1.375rem; height: 1.375rem; }
+.rd-nav-link:hover .rd-nav-text > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 02 Gunn Highway: copy + photo left, map right. */
+.rd-gunn { padding-top: 2.75rem; }
+.rd-gunn .rd-crumbs, .rd-gunn .rd-kicker, .rd-gunn .rd-title, .rd-gunn .rd-intro { margin-left: 1.625rem; }
+.rd-gunn-grid { display: grid; grid-template-columns: minmax(0, 47.25rem) minmax(0, 37.5rem); grid-template-rows: auto auto; justify-content: space-between; column-gap: 1.25rem; }
+.rd-gunn-copy { grid-column: 1; }
+.rd-gunn-photo { grid-column: 1; display: block; width: 100%; height: auto; margin-top: 1.375rem; border-radius: 6px; }
+.rd-gunn-map { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin-top: 2rem; }
+.rd-gunn-map img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.rd-gunn .rd-cards { margin-top: 1.3125rem; }
+
+/* 03 + 04 hero offsets. */
+.rd-walking { padding-top: 2.75rem; }
+.rd-walking .rd-hero { padding-left: 1.875rem; }
+.rd-emergency { padding-top: 3rem; }
+
+/* Map viewer. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Three-map campaign area (section 4) — condensed display lettering (TXT:49). */
+.rd-maps { padding-top: 3.25rem; background: #f8f6f2; color: #0d2240; }
+.rd-maps-wrap { width: min(100% - 9rem, 81.5rem); margin-inline: auto; }
+.rd-display { font-family: var(--font-anton), "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
+.rd-maps-brand { margin: 0 0 0 0.5rem; font-size: 0.75rem; line-height: 1rem; font-weight: 700; letter-spacing: 0.06em; }
+.rd-maps-brand span { margin-inline: 0.75rem; color: #d33a2c; }
+.rd-maps-head { display: flex; align-items: flex-end; gap: 1.5rem; }
+.rd-maps-head .rd-display { margin: 0.75rem 0 0 0.5rem; font-size: 6.25rem; line-height: 6.25rem; color: #0d2240; }
+.rd-maps-tree { width: 6.75rem; height: auto; opacity: 0.85; }
+.rd-maps-source { display: flex; align-items: center; gap: 1.25rem; margin: 0.625rem 0 0 0.5rem; font-size: 0.8125rem; font-weight: 600; }
+.rd-maps-source::before { width: 3.75rem; height: 3px; content: ""; background: #d33a2c; }
+.rd-map { margin-top: 2.25rem; padding: 0.375rem; border: 1px solid #e3ded6; background: var(--white); }
+.rd-map img { display: block; width: 100%; height: auto; }
+.rd-map.is-nimby img { aspect-ratio: 1544 / 1148; object-fit: cover; object-position: top; }
+.rd-maps .map-viewer-button { display: flex; margin: 0.75rem 0 0 auto; }
+.rd-vs { display: flex; width: 3.75rem; height: 3.75rem; align-items: center; justify-content: center; margin: 3rem auto 0; border-radius: 50%; background: #d33a2c; font-family: var(--font-anton), sans-serif; font-size: 1.5rem; color: var(--white); }
+.rd-versus { display: flex; flex-direction: column; align-items: center; margin: 1.5rem 0 0; font-size: 5.25rem; line-height: 5.375rem; text-align: center; }
+.rd-versus .is-teal { color: #136a6e; }
+.rd-versus-sub { margin: 1.125rem 0 0; font-size: 1.375rem; font-weight: 600; text-align: center; }
+.rd-map.is-area { margin-top: 4.5rem; }
+.rd-maps-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.75rem; }
+.rd-maps-cols:first-of-type { margin-top: 0; }
+.rd-maps-wrap > .rd-maps-cols { margin-top: 3.5rem; }
+.rd-maps-h3 { margin: 0; font-size: 3.25rem; line-height: 3.375rem; color: #0d2240; }
+.rd-maps-text { margin: 1rem 0 0; font-size: 1.25rem; line-height: 1.875rem; }
+.rd-maps-text.is-blue { color: #1b3fd1; }
+.rd-maps-question { margin: 3.25rem 0 0; font-size: 3.5rem; line-height: 3.75rem; color: #136a6e; }
+.rd-gis { margin-top: 2.5rem; padding-block: 1.75rem; background: var(--white); font-size: 0.9375rem; line-height: 1.5rem; }
+.rd-gis p { margin: 0; }
+.rd-slogans { align-items: center; }
+.rd-slogan { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin: 0; }
+.rd-slogan-icon { width: 4.5rem; height: auto; }
+.rd-slogan .rd-display { display: flex; flex-direction: column; padding-left: 1.5rem; border-left: 3px solid #0d2240; font-size: 2.125rem; line-height: 2.25rem; }
+.rd-slogan.is-nature .is-last { color: #136a6e; }
+.rd-slogan.is-homes .is-last { color: #136a6e; }
+.rd-maps-small { font-size: 0.9375rem; line-height: 1.5rem; }
+.rd-maps-small p { margin: 1rem 0 0; }
+.rd-maps-small p:first-child { margin-top: 1.25rem; }
+.rd-maps-link { color: #136a6e; }
+.rd-maps-link:hover { text-decoration: underline; }
+.rd-roads-title { margin: 5rem 0 0; font-size: 4.375rem; line-height: 4.75rem; text-align: center; color: #0d2240; }
+.rd-map.is-roads { margin-top: 1.75rem; }
+.rd-keep { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: 3.75rem; padding: 4.5rem 1.5rem 5rem; overflow: hidden; background: #143559; color: var(--white); text-align: center; }
+.rd-keep::before { position: absolute; inset: 0; content: ""; background: var(--forest) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to right, #000 0 24%, transparent 30% 70%, #000 76%); mask-image: linear-gradient(to right, #000 0 24%, transparent 30% 70%, #000 76%); opacity: 0.9; }
+.rd-keep > * { position: relative; }
+.rd-keep .rd-display { margin: 0; font-size: 6rem; line-height: 6.25rem; }
+.rd-keep-button { display: inline-flex; margin-top: 2.25rem; padding: 0.875rem 2.75rem; border-radius: 999px; background: #d33a2c; font-size: 1.125rem; font-weight: 700; }
+.rd-keep-link { margin-top: 1.5rem; font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.rd-keep-button:hover, .rd-keep-link:hover { text-decoration: underline; }
+
+/* 06 Records & Evidence. */
+.rd-records { padding-top: 3rem; }
+.rd-records-title { margin: 1.5rem 0 0; font-size: 5.5rem; line-height: 5.25rem; font-weight: 900; font-stretch: 87%; letter-spacing: -0.04em; color: #2a2827; }
+.rd-records-title span { color: #0f7c8a; }
+.rd-records-intro { margin: 1.5rem 0 0; font-size: 1.5rem; line-height: 2rem; }
+.rd-record-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8125rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.rd-record { display: flex; flex-direction: column; padding: 1.25rem 0.5rem 0.5rem; border: 1px solid #e4dfd6; border-top: 4px solid; border-radius: 4px; background: var(--white); }
+.rd-record.is-safety { border-top-color: #c7241d; }
+.rd-record.is-traffic { border-top-color: #0968cc; }
+.rd-record.is-maps { border-top-color: #008d91; }
+.rd-record.is-public { border-top-color: #56238e; }
+.rd-record.is-plan { border-top-color: #e4a021; }
+.rd-record-head { display: flex; align-items: flex-start; gap: 0.75rem; min-height: 4.5rem; padding-inline: 0.5rem; }
+.rd-record-icon { display: flex; flex: none; width: 3.875rem; height: 3.875rem; align-items: center; justify-content: center; border-radius: 50%; color: var(--white); }
+.rd-record-icon svg { width: 1.875rem; height: 1.875rem; }
+.rd-record.is-safety .rd-record-icon { background: #e02d22; }
+.rd-record.is-traffic .rd-record-icon { background: #0b6fd1; }
+.rd-record.is-maps .rd-record-icon { background: #0b8e86; }
+.rd-record.is-public .rd-record-icon { background: #4b2087; }
+.rd-record.is-plan .rd-record-icon { background: #f3a11c; }
+.rd-record-title { margin: 0.375rem 0 0; font-family: var(--font-inter), sans-serif; font-size: 1.0625rem; white-space: nowrap; line-height: 1.375rem; font-weight: 800; letter-spacing: -0.02em; }
+.rd-record-tags { margin: 0.25rem 0 0; font-size: 0.8125rem; line-height: 1.25rem; }
+.rd-record-image { display: block; width: 100%; height: 13.875rem; margin-top: 0.75rem; object-fit: cover; border-radius: 3px; }
+.rd-record-heading { margin: 1.875rem 0.625rem 0; font-size: 1.3125rem; line-height: 1.5625rem; font-weight: 700; letter-spacing: -0.03em; }
+.rd-record-text { margin: 0.5rem 0.625rem 0; font-size: 1rem; line-height: 1.5rem; }
+.rd-record-source { margin: 1rem 0.625rem 0; font-size: 0.8125rem; line-height: 1.1875rem; color: #555; }
+.rd-record-meta { margin: auto 0.625rem 0; padding-top: 1.25rem; border-top: 1px solid #e6e1d8; }
+.rd-record-body + .rd-record-meta { margin-top: 1rem; }
+.rd-record-meta p { display: flex; align-items: flex-start; gap: 0.625rem; margin: 0 0 1.125rem; font-size: 0.875rem; line-height: 1.25rem; }
+.rd-record-meta svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.125rem; color: #2a4f9a; }
+.rd-record-action { display: flex; width: 100%; min-height: 3rem; align-items: center; gap: 0.5rem; padding: 0 0.625rem; border: 0; border-radius: 3px; font: inherit; font-size: 0.9375rem; font-weight: 600; color: #1a2340; text-align: left; white-space: nowrap; }
+.rd-record-action span { flex: 1; }
+.rd-record-action svg { flex: none; width: 1.375rem; height: 1.375rem; }
+.rd-record.is-safety .rd-record-action { background: #f2e7e5; }
+.rd-record.is-traffic .rd-record-action { background: #eaf3fb; }
+.rd-record.is-maps .rd-record-action { background: #e6f4ef; }
+.rd-record.is-public .rd-record-action { background: #efeaf8; }
+.rd-record.is-plan .rd-record-action { background: #fdf4dc; }
+.rd-record-action:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.rd-banner { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.125rem; padding: 0.875rem 1.25rem; border: 1px solid #e0d8cb; border-radius: 4px; background: #eee8df; }
+.rd-banner-icon { display: flex; flex: none; width: 3.75rem; height: 3.75rem; align-items: center; justify-content: center; border-radius: 50%; background: #0b2a5b; color: var(--white); }
+.rd-banner-icon svg { width: 1.75rem; height: 1.75rem; }
+.rd-banner > div { flex: 1; }
+.rd-banner-title { margin: 0; font-size: 1.75rem; line-height: 2rem; font-weight: 800; font-stretch: 90%; letter-spacing: -0.03em; }
+.rd-banner p { margin: 0.25rem 0 0; font-size: 1.1875rem; }
+.rd-banner-button { display: inline-flex; min-height: 3.875rem; flex: none; align-items: center; padding: 0 1.75rem; border-radius: 2px; background: var(--burgundy); font-size: 1.1875rem; letter-spacing: 0.02em; color: var(--white); }
+.rd-banner-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 07 Two planning frameworks. */
+.rd-frameworks { padding-top: 3rem; padding-bottom: 3rem; }
+.rd-frameworks-title { margin: 1.25rem 0 0; font-size: 3.0625rem; line-height: 3.5rem; font-weight: 700; letter-spacing: -0.045em; }
+.rd-compare-grid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.rd-compare { overflow: hidden; border: 2px solid #7a263a; border-radius: 3px; background: #fdfbf7; }
+.rd-compare-head { display: flex; min-height: 7.5rem; align-items: center; gap: 1.125rem; padding: 0 1.5rem; background: #7a263a; color: var(--white); }
+.rd-compare-head span { display: flex; flex: none; width: 3.625rem; height: 3.625rem; align-items: center; justify-content: center; border: 3px solid var(--white); border-radius: 50%; }
+.rd-compare.is-community .rd-compare-head span { background: #a07d5a; }
+.rd-compare.is-county .rd-compare-head span { background: #1663b4; }
+.rd-compare-head svg { width: 1.75rem; height: 1.75rem; }
+.rd-compare-head h3 { margin: 0; font-family: var(--font-inter), sans-serif; font-size: 1.75rem; line-height: 2.125rem; font-weight: 800; letter-spacing: -0.03em; }
+.rd-compare ul { margin: 0; padding: 0 1.5rem; list-style: none; }
+.rd-compare-row { display: flex; gap: 1.125rem; padding-block: 1.5rem; }
+.rd-compare-row + .rd-compare-row { border-top: 1px solid #e3ddd3; }
+.rd-compare-icon { display: flex; flex: none; width: 3.5rem; height: 3.5rem; align-items: center; justify-content: center; border-radius: 50%; color: var(--white); }
+.rd-compare-icon svg { width: 1.5rem; height: 1.5rem; }
+.rd-compare.is-community .is-rural .rd-compare-icon { background: #1e7f46; }
+.rd-compare.is-community .is-config .rd-compare-icon { background: #9a6a45; }
+.rd-compare.is-community .is-gunn .rd-compare-icon { background: #e02d22; }
+.rd-compare.is-community .is-lighting .rd-compare-icon { background: #5b2a8a; }
+.rd-compare.is-community .is-improvements .rd-compare-icon { background: #34506f; }
+.rd-compare.is-county .is-safety .rd-compare-icon { background: #e02d22; }
+.rd-compare.is-county .is-mobility .rd-compare-icon { background: #1f6fd0; }
+.rd-compare.is-county .is-infrastructure .rd-compare-icon { background: #1e7f46; }
+.rd-compare.is-county .is-evaluation .rd-compare-icon { background: #5b2a8a; }
+.rd-compare.is-county .is-tools .rd-compare-icon { background: #f3a11c; }
+.rd-compare-row h4 { margin: 0; font-size: 1.75rem; line-height: 2.125rem; font-weight: 400; letter-spacing: -0.02em; color: #8a2433; }
+.rd-compare-row p { margin: 0.5rem 0 0; font-size: 1.3125rem; line-height: 1.875rem; letter-spacing: -0.01em; }
+.rd-compare-row strong { font-weight: 700; letter-spacing: -0.02em; }
+.rd-compare-swap { position: absolute; top: 37rem; left: 50%; z-index: 1; display: flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: 50%; background: var(--white); font-size: 1.5rem; color: #0b2a5b; transform: translateX(-50%); box-shadow: 0 0 0 1px #e3ddd3; }
+.rd-note { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.75rem; padding: 1.25rem 1.25rem 1.25rem 1.25rem; border: 1px solid #e0d8cb; border-radius: 4px; background: #ede6db; }
+.rd-note-icon { display: flex; flex: none; width: 3.5rem; height: 3.5rem; align-items: center; justify-content: center; border-radius: 50%; background: #0b2a5b; color: var(--white); }
+.rd-note-icon svg { width: 1.75rem; height: 1.75rem; }
+.rd-note p { flex: 1; margin: 0; font-size: 1.1875rem; line-height: 1.75rem; }
+.rd-note-button { display: inline-flex; width: 21rem; min-height: 4.9375rem; flex: none; align-items: center; padding: 0 1.5rem; border-radius: 2px; background: var(--burgundy); font-size: 1.1875rem; line-height: 1.5rem; color: var(--white); }
+.rd-note-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rd-frameworks .rd-evidence { margin-top: 2.5rem; }
+.rd-frameworks .rd-evidence-title { font-size: 2.375rem; line-height: 2.75rem; }
+
+/* Below 1280 px (tablet references p131–p156, downscaled). */
+@media (max-width: 79.999rem) {
+  .rd-wrap, .rd-wide, .rd-maps-wrap { width: min(100% - 4rem, 86rem); }
+  .rd-break { display: none; }
+  .rd-hero, .rd-gunn-grid { grid-template-columns: minmax(0, 1fr); }
+  .rd-gunn-map { grid-column: 1; grid-row: auto; margin-top: 1.25rem; }
+  .rd-gunn .rd-crumbs, .rd-gunn .rd-kicker, .rd-gunn .rd-title, .rd-gunn .rd-intro, .rd-walking .rd-hero { margin-left: 0; padding-left: 0; }
+  .rd-cards { grid-template-columns: minmax(0, 1fr); }
+  .rd-nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rd-nav li:nth-child(3) { border-left: 0; }
+  .rd-nav li:nth-child(n+3) { border-top: 1px solid #ebe6dd; }
+  .rd-record-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rd-record-title, .rd-record-action { white-space: normal; }
+  .rd-record.is-plan { grid-column: 1 / -1; }
+  .rd-records-title { font-size: 4rem; line-height: 4.25rem; }
+  .rd-compare-grid { grid-template-columns: minmax(0, 1fr); }
+  .rd-compare-swap { display: none; }
+  .rd-maps-cols { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .rd-maps-head .rd-display, .rd-keep .rd-display { font-size: 4.5rem; line-height: 4.75rem; }
+  .rd-versus { font-size: 3.75rem; line-height: 4rem; }
+  .rd-roads-title { font-size: 3.5rem; line-height: 3.75rem; }
+  .rd-banner, .rd-note { flex-wrap: wrap; }
+}
+
+/* Gunn map viewer button appears below 600 px (TXT:1077). */
+@media (max-width: 37.499rem) {
+  .rd-gunn-map .map-viewer-button.is-phone-only { display: inline-flex; }
+}
+
+/* Phone below 640 px (p157–p186, downscaled). */
+@media (max-width: 39.999rem) {
+  .rd-wrap, .rd-wide, .rd-maps-wrap { width: calc(100% - 3rem); }
+  .rd-section { padding-block: 1.5rem 1.75rem; }
+  .rd-kicker { gap: 0.75rem; font-size: 1.125rem; line-height: 1.5rem; }
+  .rd-kicker-icon, .rd-kicker.is-frameworks .rd-kicker-icon { width: 2.75rem; height: 2.75rem; }
+  .rd-kicker-icon svg { width: 1.375rem; height: 1.375rem; }
+  .rd-title, .rd-frameworks-title { font-size: 2.125rem; line-height: 2.5rem; letter-spacing: -0.03em; }
+  .rd-question { font-size: 1.25rem; line-height: 1.625rem; }
+  .rd-intro { font-size: 1.0625rem; line-height: 1.625rem; }
+  .rd-card-text.is-indented { padding-left: 0; }
+  .rd-gunn .rd-card-text, .rd-gunn .rd-card-lead { font-size: 1.0625rem; line-height: 1.5625rem; }
+  .rd-quote.is-large p { font-size: 1.25rem; line-height: 1.75rem; }
+  .rd-emergency .rd-icon-list li, .rd-emergency .rd-card-text { font-size: 1.0625rem; line-height: 1.5rem; }
+  .rd-evidence { padding-inline: 0; }
+  .rd-evidence-title { font-size: 1.5rem; line-height: 1.875rem; }
+  .rd-evidence-text { font-size: 1.125rem; line-height: 1.75rem; }
+  .rd-nav ul { grid-template-columns: minmax(0, 1fr); }
+  .rd-nav li + li { border-left: 0; border-top: 1px solid #ebe6dd; }
+  .rd-nav-link { min-height: 4.25rem; }
+  .rd-nav-icon { width: 2.75rem; height: 2.75rem; }
+  .rd-maps { padding-top: 2rem; }
+  .rd-maps-head .rd-display, .rd-keep .rd-display { font-size: 3.25rem; line-height: 3.5rem; }
+  .rd-maps-tree { width: 3.5rem; }
+  .rd-versus { font-size: 2.625rem; line-height: 2.875rem; }
+  .rd-maps-h3, .rd-maps-question { font-size: 2.125rem; line-height: 2.375rem; }
+  .rd-roads-title { margin-top: 3rem; font-size: 2.5rem; line-height: 2.75rem; }
+  .rd-maps-text { font-size: 1.0625rem; line-height: 1.625rem; }
+  .rd-slogan { justify-content: flex-start; }
+  .rd-slogan .rd-display { font-size: 1.75rem; line-height: 1.875rem; }
+  .rd-keep::before { display: none; }
+  .rd-records-title { font-size: 2.75rem; line-height: 2.875rem; }
+  .rd-records-intro { font-size: 1.125rem; line-height: 1.625rem; }
+  .rd-record-list { grid-template-columns: minmax(0, 1fr); }
+  .rd-banner-title { font-size: 1.375rem; line-height: 1.625rem; }
+  .rd-banner-button, .rd-note-button { width: 100%; justify-content: center; }
+  .rd-compare-head h3 { font-size: 1.375rem; line-height: 1.75rem; }
+  .rd-compare-row h4 { font-size: 1.375rem; line-height: 1.75rem; }
+  .rd-compare-row p { font-size: 1.0625rem; line-height: 1.625rem; }
+  .rd-compare ul { padding-inline: 1rem; }
+}
+
+/* Version 2 (walkthrough p. 14): 22,000 traffic note and the compact speckled-trout panel. */
+.rd-traffic { margin-top: 1.75rem; padding: 1.5rem 2.25rem; border: 1px solid #d5dfeb; border-radius: 4px; background: #f1f5fa; color: #0d2240; }
+.rd-traffic h3 { margin: 0; font-family: var(--font-inter), sans-serif; font-size: 1.5rem; line-height: 2rem; font-weight: 700; }
+.rd-traffic p { margin: 0.75rem 0 0; font-size: 1.125rem; line-height: 1.625rem; }
+.rd-traffic .rd-traffic-station { font-weight: 700; }
+.rd-traffic .rd-traffic-note { margin-top: 0.25rem; font-size: 1rem; }
+.rd-trout { margin-block: 2rem 1rem; padding: 1.5rem 1.5rem 1.25rem; border: 1px solid #e3ddd3; border-radius: 4px; background: #fdfbf7; color: #0d2240; }
+.rd-trout h3 { margin: 0; font-family: var(--font-inter), sans-serif; font-size: 1.625rem; line-height: 2rem; font-weight: 700; }
+.rd-trout h3 span { color: #0f6f7f; }
+.rd-trout-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; margin-top: 1rem; }
+.rd-trout-grid p { margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.625rem; }
+.rd-trout-grid .rd-trout-position { font-weight: 700; color: #0f6f7f; }
+.rd-trout-grid .rd-trout-method { margin-bottom: 0; font-size: 1rem; line-height: 1.5rem; color: #3d3b38; }
+.rd-map.is-trout img { display: block; width: 100%; height: auto; }
+.rd-trout-gis { margin: 1rem 0 0; padding-top: 0.75rem; border-top: 1px solid #e3ddd3; font-size: 1rem; line-height: 1.5rem; color: #3d3b38; }
+@media (max-width: 68.749rem) { .rd-trout-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Approved closing reference, 1536 by 700 px. */
+@media (min-width: 68.75rem) {
+  .rd-trout h3 { font-size: 2.125rem; line-height: 2.75rem; }
+  .rd-trout-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); gap: 2.5rem; }
+  .rd-trout-grid p { font-size: 1.375rem; line-height: 1.9375rem; }
+  .rd-trout-grid .rd-trout-method, .rd-trout-gis { font-size: 1.25rem; line-height: 1.75rem; }
+}
+
+/* Roads 390 px and 768 px references. */
+@media (min-width: 40rem) and (max-width: 79.999rem) {
+  .rd-gunn-map { max-width: 85%; }
+}
+@media (max-width: 39.999rem) {
+  .rd-quote { padding-inline: 1rem; }
+  .rd-quote p { font-size: 1.125rem; line-height: 1.625rem; }
+  .rd-text-link.is-strong { font-size: 0.9375rem; }
+}
+
+/* Blueprint: the Emergency Access callout stacks its symbol above the words below 390 px. */
+@media (max-width: 24.374rem) {
+  .rd-callout { flex-direction: column; align-items: flex-start; }
+}
+/* Roads 390 px reference: each slogan is its own framed block with the symbol above. */
+@media (max-width: 39.999rem) {
+  .rd-slogan { flex-direction: column; justify-content: center; gap: 0.75rem; padding: 1.25rem 1.25rem 1.5rem; border: 1px solid #ebe5da; background: #faf8f3; }
+  .rd-slogan-icon { width: 5.625rem; }
+  .rd-slogan .rd-display { padding-left: 0.875rem; font-size: 2.0625rem; line-height: 2.125rem; }
+}
+
+/* Roads 768 px reference: larger display type wraps less, evidence images stay whole, closing panels stack. */
+@media (max-width: 79.999rem) {
+  .rd-record-image { width: auto; max-width: 80%; height: auto; margin-inline: auto; }
+  .rd-record.is-plan { grid-column: auto; }
+  .rd-banner-button, .rd-note-button { width: 100%; min-height: 3.25rem; }
+  .rd-banner-button { justify-content: center; }
+}
+@media (min-width: 40rem) and (max-width: 79.999rem) {
+  .rd-evidence { padding-inline: 0; }
+  .rd-maps-head .rd-display { font-size: 4rem; line-height: 4.25rem; }
+  .rd-versus { font-size: 3.25rem; line-height: 3.5rem; }
+  .rd-maps-h3 { font-size: 2rem; line-height: 2.25rem; }
+  .rd-maps-question { font-size: 2.125rem; line-height: 2.5rem; }
+  .rd-roads-title { font-size: 2.625rem; line-height: 3rem; }
+  .rd-keep .rd-display { font-size: 3rem; line-height: 3.25rem; }
+  .rd-compare-head { min-height: 5rem; }
+  .rd-compare-head h3 { font-size: 1.375rem; line-height: 1.75rem; }
+  .rd-compare-icon { width: 2.75rem; height: 2.75rem; }
+  .rd-compare-row { padding-block: 1rem; }
+  .rd-compare-row h4 { font-size: 1.375rem; line-height: 1.75rem; }
+  .rd-compare-row p { font-size: 1.0625rem; line-height: 1.5rem; }
+}
+/* Roads 390 px reference. */
+@media (max-width: 39.999rem) {
+  .rd-crumbs { gap: 0.25rem 0.625rem; letter-spacing: 0.02em; }
+  .rd-card { padding: 1rem; }
+  .rd-card-head.is-split { gap: 0.75rem; }
+  .rd-gunn .rd-card-icon { width: 3rem; height: 3rem; }
+  .rd-gunn .rd-card-icon svg { width: 1.375rem; height: 1.375rem; }
+  .rd-icon-list { padding-left: 0; }
+  .rd-icon-list li { gap: 1rem; }
+  .rd-evidence-source { font-size: 0.9375rem; line-height: 1.4375rem; }
+  .rd-frameworks .rd-evidence-title { font-size: 1.625rem; line-height: 1.875rem; }
+  .rd-gunn-map .map-viewer-button.is-phone-only { display: flex; width: fit-content; margin: 0.75rem 0 0 auto; }
+  .rd-maps-brand { margin-left: 0; font-size: 0.6875rem; letter-spacing: 0.02em; }
+  .rd-maps-brand span { margin-inline: 0.5rem; }
+  .rd-maps-head { position: relative; }
+  .rd-maps-head .rd-display { margin-left: 0; font-size: 3.125rem; line-height: 3.375rem; }
+  .rd-maps-tree { position: absolute; top: 3.25rem; right: 0; width: 5.5rem; }
+  .rd-maps-source { max-width: calc(100% - 6rem); margin-left: 0; gap: 0.75rem; }
+  .rd-versus { font-size: 2.375rem; line-height: 2.625rem; }
+  .rd-versus-sub { font-size: 1.125rem; line-height: 1.5rem; }
+  .rd-keep { padding-block: 3rem; }
+  .rd-keep .rd-display { font-size: 2.25rem; line-height: 2.75rem; }
+  .rd-banner, .rd-note { gap: 1rem; padding: 1rem; }
+  .rd-banner p { font-size: 1.0625rem; line-height: 1.4375rem; }
+  .rd-banner-button { padding-inline: 0.5rem; font-size: 1.0625rem; white-space: nowrap; }
+  .rd-note-icon { width: 2.75rem; height: 2.75rem; }
+  .rd-note p { font-size: 1.0625rem; line-height: 1.5rem; }
+  .rd-note-button { justify-content: flex-start; font-size: 1.0625rem; }
+  .rd-compare-head { min-height: 5.25rem; gap: 0.75rem; padding: 0.75rem 1rem; }
+  .rd-compare-head span { width: 2.75rem; height: 2.75rem; }
+  .rd-compare-head svg { width: 1.375rem; height: 1.375rem; }
+  .rd-compare-head h3 { font-size: 1.25rem; line-height: 1.5rem; }
+  .rd-compare-row { gap: 0.75rem; padding-block: 1rem; }
+  .rd-compare-icon { width: 2.75rem; height: 2.75rem; }
+  .rd-compare-icon svg { width: 1.25rem; height: 1.25rem; }
+  .rd-compare-row h4 { font-size: 1.3125rem; line-height: 1.625rem; }
+  .rd-compare-row p { font-size: 1rem; line-height: 1.5rem; }
+}
+
+/* The forest image has the heading and button baked into its centre. Below 1280 px cover scaling
+   would push them out from behind the live text, so each side shows only its own trees. */
+@media (max-width: 79.999rem) {
+  .rd-keep > * { z-index: 1; }
+  .rd-keep::before, .rd-keep::after { display: block; }
+  .rd-keep::before, .rd-keep::after { position: absolute; top: 0; bottom: 0; width: 50%; content: ""; background: var(--forest) left center / auto 23rem no-repeat; opacity: 0.9; }
+  .rd-keep::before { left: 0; right: auto;
+    -webkit-mask-image: linear-gradient(to right, #000 min(20rem, 60%), transparent min(26rem, 100%)); mask-image: linear-gradient(to right, #000 min(20rem, 60%), transparent min(26rem, 100%)); }
+  .rd-keep::after { right: 0; background-position: right center;
+    -webkit-mask-image: linear-gradient(to left, #000 min(20rem, 60%), transparent min(26rem, 100%)); mask-image: linear-gradient(to left, #000 min(20rem, 60%), transparent min(26rem, 100%)); }
+}
+
+/* Roads section menus: each approved section has its own menu treatment, all widths. */
+.rd-gunn .rd-nav-text, .rd-walking .rd-nav-text, .rd-emergency .rd-nav-text { font-family: var(--font-inter), sans-serif; font-size: 1rem; line-height: 1.3125rem; }
+.rd-gunn .rd-nav-text > span:last-child, .rd-walking .rd-nav-text > span:last-child { font-weight: 700; }
+.rd-emergency .rd-nav-text > span:last-child { font-weight: 500; }
+.rd-gunn .rd-nav-arrow, .rd-walking .rd-nav-arrow { width: 2rem; height: 2rem; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 50%; }
+.rd-gunn .rd-nav-arrow svg, .rd-walking .rd-nav-arrow svg { width: 1.125rem; height: 1.125rem; }
+.rd-gunn .rd-nav-link.is-current, .rd-walking .rd-nav-link.is-current { background: #fdeff0; }
+.rd-gunn .rd-nav-link.is-street-lighting .rd-nav-number, .rd-gunn .rd-nav-link.is-gunn-highway .rd-nav-number { color: #c8241b; }
+.rd-gunn .rd-nav-link.is-gunn-highway .rd-nav-text > span:last-child { color: #c8241b; }
+.rd-gunn .rd-nav-link.is-street-lighting .rd-nav-arrow, .rd-gunn .rd-nav-link.is-gunn-highway .rd-nav-arrow { color: #b84a44; }
+.rd-gunn .rd-nav-link.is-walking-biking-crossings .rd-nav-number, .rd-gunn .rd-nav-link.is-walking-biking-crossings .rd-nav-arrow { color: #0f6f7f; }
+.rd-gunn .rd-nav-link.is-emergency-access .rd-nav-number { color: #c98a0b; }
+.rd-gunn .rd-nav-link.is-emergency-access .rd-nav-arrow { color: #d9a441; }
+.rd-walking .rd-nav-number { font-weight: 400; color: #c8241b; }
+.rd-walking .rd-nav-link.is-walking-biking-crossings .rd-nav-number { color: #0f6f7f; }
+.rd-walking .rd-nav-link.is-walking-biking-crossings .rd-nav-text > span:last-child { color: #8a2433; }
+.rd-walking .rd-nav-arrow { color: #c8505a; }
+.rd-walking .rd-nav-link.is-emergency-access .rd-nav-arrow { color: #d9a441; }
+
+/* Roads tablet reference keeps the approved headline lines. */
+@media (min-width: 40rem) and (max-width: 79.999rem) {
+  .rd-title { font-size: 2.8125rem; line-height: 3rem; }
+  .rd-title .rd-break { display: inline; }
+}
+/* VS rule both sides, tablet and phone references. */
+@media (max-width: 79.999rem) {
+  .rd-vs { position: relative; overflow: visible; }
+  .rd-vs::before, .rd-vs::after { position: absolute; top: 50%; width: 42vw; height: 1px; content: ""; background: #d33a2c; opacity: 0.6; }
+  .rd-vs::before { right: calc(100% + 0.625rem); }
+  .rd-vs::after { left: calc(100% + 0.625rem); }
+  .rd-maps { overflow-x: clip; }
+}
+/* Roads phone reference: map headings, link arrows, wrapping. */
+@media (max-width: 39.999rem) {
+  .rd-title { text-wrap: wrap; }
+  .rd-text-link { font-size: 0.9375rem; line-height: 1.25rem; }
+  .rd-text-link.is-strong { font-size: 0.875rem; }
+  .rd-maps-tree { top: 4.5rem; }
+  .rd-versus-sub { font-size: 1.0625rem; text-wrap: balance; }
+  .rd-maps-h3 { font-size: 1.75rem; line-height: 1.9375rem; }
+  .rd-maps-question { font-size: 1.75rem; line-height: 1.9375rem; }
+  .rd-roads-title { max-width: 16rem; margin-inline: auto; font-size: 2rem; line-height: 2.125rem; }
+}
+/* Roads tablet reference: slogans sit in bordered panels. */
+@media (min-width: 40rem) and (max-width: 79.999rem) {
+  .rd-slogan { justify-content: center; padding: 1.5rem; border: 1px solid #ebe5da; background: #faf8f3; }
+}
+
+/* Roads desktop, walkthrough p. 10 and 15: two-line Walking headline, wider text column,
+   evidence actions aligned along the bottom of the cards, slogan panels. */
+@media (min-width: 80rem) {
+  .rd-walking .rd-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 48.5rem); }
+  .rd-gunn .rd-card.is-table .rd-card-title { font-size: 1rem; white-space: nowrap; }
+  .rd-record-action { margin-top: auto; }
+  /* Walkthrough p. 15: the five cards share rows, so images, rules, sources and actions line up (D-038). */
+  .rd-record-list { grid-template-rows: repeat(5, auto); row-gap: 0; }
+  .rd-record { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .rd-record-meta { margin-top: 1rem; align-self: start; }
+  .rd-record-action { align-self: end; }
+  .rd-slogan { padding: 1.5rem; border: 1px solid #ebe5da; background: #faf8f3; }
+  .rd-vs { width: 4.75rem; height: 4.75rem; font-size: 1.75rem; }
+  .rd-vs::before, .rd-vs::after { position: absolute; top: 50%; width: 42vw; height: 1px; content: ""; background: #d33a2c; opacity: 0.6; }
+  .rd-vs { position: relative; }
+  .rd-vs::before { right: calc(100% + 0.625rem); }
+  .rd-vs::after { left: calc(100% + 0.625rem); }
+  .rd-maps { overflow-x: clip; }
+  .rd-keep .rd-display { font-size: 7rem; line-height: 7.25rem; }
+  .rd-roads-title { font-size: 4.75rem; line-height: 5rem; }
+}
+.rd-evidence-title, .rd-frameworks .rd-evidence-title { font-stretch: 100%; font-weight: 700; letter-spacing: 0; }
+.rd-frameworks .rd-text-link.is-strong, .rd-frameworks .rd-evidence-link { text-decoration: underline; text-underline-offset: 0.375rem; }
+@media (min-width: 80rem) {
+  .rd-title { font-size: 3rem; line-height: 3.125rem; }
+  .rd-walking .rd-title { font-size: 2.875rem; }
+}

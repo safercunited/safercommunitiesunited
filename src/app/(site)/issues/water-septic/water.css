@@ -1,0 +1,624 @@
+/* Water & Septic (S5). Estimates from the approved desktop images W6 p189 (1336 px canvas), W3 p191 (1402),
+   R2 p192 (1476), W1 p195 (1341), W2 p198 (1448), W4 p202 (1536), W5 p204 (1476), W7 p207 (1476),
+   scaled to a 1536 px viewport. No tablet/phone reference exists: those layouts are proposals (TXT:27). */
+
+.ws-page { background: var(--cream); color: var(--charcoal); }
+.ws-wrap { width: min(100% - 8rem, 87rem); margin-inline: auto; }
+.ws-wrap.is-wide { width: min(100% - 4rem, 92rem); }
+.ws-section { padding-block: 1.5rem 2rem; scroll-margin-top: 0; }
+.ws-break { display: inline; }
+.ws-crumbs { display: flex; flex-wrap: wrap; gap: 0.875rem; margin: 0; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; letter-spacing: 0.02em; }
+.ws-crumbs a:hover { text-decoration: underline; }
+.ws-kicker { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+.ws-kicker p { display: flex; flex-direction: column; margin: 0; }
+.ws-kicker-icon { display: flex; flex: none; width: 4.25rem; height: 4.25rem; align-items: center; justify-content: center; border-radius: 50%; color: var(--white); }
+.ws-kicker-icon svg { width: 2rem; height: 2rem; }
+.ws-kicker-icon.is-teal { background: #0e6f80; }
+.ws-kicker-icon.is-red { background: #b8301e; }
+.ws-kicker-icon.is-gray { background: #6e7075; }
+.ws-kicker-label { font-size: 1.125rem; line-height: 1.5rem; letter-spacing: 0.02em; color: #8a2433; }
+.ws-kicker-text { font-size: 1.375rem; line-height: 1.75rem; font-weight: 700; letter-spacing: -0.01em; color: #8a2433; }
+#septic-concentration .ws-kicker-text, #septic-repairs .ws-kicker-text { color: var(--charcoal); }
+#septic-repairs .ws-kicker-text { font-weight: 400; }
+.ws-title { margin: 1.5rem 0 0; font-size: 3.5rem; line-height: 3.75rem; font-weight: 700; letter-spacing: -0.035em; }
+.ws-title.is-wide { max-width: 50rem; }
+.ws-title.is-small { margin-top: 0.75rem; font-size: 2.5rem; line-height: 3rem; }
+.ws-display { margin: 1.5rem 0 0; font-family: var(--font-merriweather), Georgia, serif; font-size: 3.25rem; line-height: 3.5rem; font-weight: 800; font-stretch: 87%; letter-spacing: -0.02em; text-transform: uppercase; }
+.ws-display.is-medium { font-size: 2.625rem; line-height: 2.875rem; }
+.ws-display.is-large { font-size: 3.875rem; line-height: 4rem; }
+.ws-display.is-small { font-size: 1.875rem; line-height: 2.25rem; }
+.ws-intro { margin: 1.25rem 0 0; font-size: 1.375rem; line-height: 2rem; }
+.ws-intro.is-small { font-size: 1.25rem; line-height: 1.875rem; }
+.ws-intro.is-measure { max-width: 76rem; }
+.ws-button { display: inline-flex; min-height: 3.125rem; align-items: center; gap: 0.5rem; padding: 0 1.5rem; border-radius: 3px; background: #8a2433; font-size: 1.1875rem; font-weight: 700; color: var(--white); }
+.ws-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ws-two { display: grid; grid-template-columns: minmax(0, 37.5rem) minmax(0, 46rem); --unused: 0; justify-content: space-between; gap: 2rem; align-items: start; }
+.ws-two.is-repairs { grid-template-columns: minmax(0, 52rem) minmax(0, 33.5rem); }
+.ws-two.is-connected { grid-template-columns: minmax(0, 30rem) minmax(0, 55rem); }
+.ws-map { display: block; width: 100%; height: auto; margin-top: 2.25rem; border-radius: 6px; }
+.ws-map.is-small { margin-top: 4.5rem; }
+.ws-message { margin: 1.5rem 0 0; padding: 1.5rem 2rem; border-left: 5px solid #8a2433; border-radius: 4px; background: #ede6dc; font-family: var(--font-merriweather), Georgia, serif; font-size: 1.875rem; line-height: 2.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.ws-message.is-red { border-left-color: #e02d22; background: #f8ece9; font-weight: 800; }
+
+/* Numbered menus. */
+.ws-menu { margin-top: 1rem; }
+.ws-menu ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.ws-menu.is-issues ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+.ws-menu-link { display: flex; width: 100%; min-height: 5.25rem; align-items: center; gap: 1.125rem; padding: 0.75rem 1.5rem 0.75rem 1.125rem; border: 1px solid #e4dfd6; border-radius: 4px; background: var(--white); font: inherit; color: var(--charcoal); text-align: left; }
+.ws-menu-link.is-current { border-color: #b8737b; background: #f1e1e1; }
+.ws-menu-icon { display: flex; flex: none; width: 3.375rem; height: 3.375rem; align-items: center; justify-content: center; border-radius: 50%; color: var(--white); }
+.ws-menu-icon svg { width: 1.625rem; height: 1.625rem; }
+.ws-menu-icon.is-database, .ws-menu-icon.is-waves { background: #0e6f80; }
+.ws-menu-icon.is-wrench { background: #c12a1f; }
+.ws-menu-icon.is-droplet { background: #0b2a5b; }
+.ws-menu-icon.is-sprout { background: #12592f; }
+.ws-menu-icon.is-cog { background: #6e7075; }
+.ws-menu-icon.is-issue-01 { background: #e02d22; }
+.ws-menu-icon.is-issue-02 { background: #0e6f80; }
+.ws-menu-icon.is-issue-03 { background: #0e6f80; }
+.ws-menu-icon.is-issue-04 { background: #e02d22; }
+.ws-menu-text { display: flex; flex: 1; flex-direction: column; font-size: 1.125rem; line-height: 1.5rem; }
+.ws-menu-text.is-serif > span:last-child { font-family: var(--font-merriweather), Georgia, serif; }
+.ws-menu-number { font-weight: 700; color: #8a2433; }
+.ws-menu-arrow { flex: none; width: 1.5rem; height: 1.5rem; color: #8a2433; }
+.ws-menu-link:hover .ws-menu-text > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+#connected-system .ws-menu ul, #water-wastewater-options .ws-menu ul, #community-plan-vs-county .ws-menu ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.625rem; }
+#connected-system .ws-menu-link, #water-wastewater-options .ws-menu-link, #community-plan-vs-county .ws-menu-link { min-height: 4.375rem; gap: 0.625rem; padding: 0.5rem 0.75rem; }
+#connected-system .ws-menu-icon, #water-wastewater-options .ws-menu-icon, #community-plan-vs-county .ws-menu-icon { width: 2.75rem; height: 2.75rem; }
+#connected-system .ws-menu-text, #water-wastewater-options .ws-menu-text, #community-plan-vs-county .ws-menu-text { font-size: 0.8125rem; line-height: 1.25rem; white-space: nowrap; }
+
+/* W6 hero. */
+.ws-hero { padding-top: 0; }
+.ws-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46.75rem); gap: 2.5rem; }
+.ws-hero-copy { padding: 1.5rem 0 0 max(4rem, (100vw - 87rem) / 2); }
+.ws-kicker.is-hero { gap: 1.25rem; margin-top: 1.25rem; }
+.ws-hero-label { font-size: 1.5rem; font-weight: 700; color: #8a2433; }
+.ws-hero-title { margin: 1.75rem 0 0; font-size: 3.0625rem; line-height: 3.375rem; font-weight: 700; letter-spacing: -0.03em; }
+.ws-hero-intro { max-width: 36rem; margin: 1.5rem 0 0; font-size: 1.25rem; line-height: 1.75rem; }
+.ws-hero .ws-button { margin-top: 1.5rem; }
+.ws-hero-figure { margin: 0; }
+.ws-hero-figure img { display: block; width: 100%; height: auto; }
+.ws-hero-figure figcaption { margin: 0.75rem 0 0 0.625rem; font-size: 0.875rem; color: #555; }
+.ws-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.ws-steps li { position: relative; display: flex; align-items: center; gap: 1.25rem; }
+.ws-steps-arrow { position: absolute; left: -1.625rem; width: 1.75rem; height: 1.75rem; color: #8a2433; }
+.ws-step-circle { flex: none; width: 8.75rem; height: 8.75rem; border-radius: 50%; object-fit: cover; }
+.ws-step-title { margin: 0; font-family: var(--font-inter), sans-serif; font-size: 1.25rem; line-height: 1.5rem; font-weight: 700; }
+.ws-steps p { margin: 0.5rem 0 0; font-size: 1.0625rem; line-height: 1.375rem; color: #333; }
+.ws-hero-message { margin: 1rem 0 0; padding: 1.25rem 2rem; border-radius: 4px; background: #ede6dc; font-family: var(--font-merriweather), Georgia, serif; font-size: 1.625rem; line-height: 2.125rem; font-weight: 700; text-align: center; }
+.ws-hero .ws-menu-link { min-height: 5.375rem; }
+
+/* W3 stat card. */
+.ws-stat-card { display: grid; grid-template-columns: auto 1fr; margin-top: 1.5rem; padding: 1.75rem 1.5rem 1.25rem; border: 1px solid #e4dfd6; border-radius: 6px; background: var(--white); }
+.ws-stat-main { padding-right: 1.75rem; border-right: 1px solid #e4dfd6; }
+.ws-stat-main p { margin: 0; font-size: 1.125rem; line-height: 1.5rem; }
+.ws-stat-total { font-family: var(--font-merriweather), Georgia, serif; font-size: 3.75rem !important; line-height: 4.25rem !important; font-weight: 700; letter-spacing: -0.04em; }
+.ws-stat-groups { display: grid; gap: 0.75rem; margin: 0; padding: 0 0 0 2.25rem; list-style: none; }
+.ws-stat-groups li { display: grid; grid-template-columns: 4.5rem max-content; align-items: baseline; gap: 1rem; font-size: 1rem; }
+.ws-stat-groups strong { font-size: 1.875rem; text-align: right; }
+.ws-stat-groups .is-known strong { color: #16707c; }
+.ws-stat-groups .is-likely strong { color: #b78c18; }
+.ws-stat-groups .is-somewhat strong { color: #b33b26; }
+.ws-stat-summary { grid-column: 1 / -1; margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid #e4dfd6; font-size: 1.125rem; line-height: 1.75rem; }
+.ws-stat-summary strong { font-size: 1.625rem; }
+
+/* R2 stats row. */
+.ws-repair-stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; margin: 2rem 0 0; padding-block: 1.5rem; border-top: 1px solid #ddd6cb; border-bottom: 1px solid #ddd6cb; }
+.ws-repair-stats > div { padding-inline: 1.5rem; }
+.ws-repair-stats > div:first-child { padding-left: 0; }
+.ws-repair-stats > div + div { border-left: 1px solid #ddd6cb; }
+.ws-repair-stats dd { margin: 0; font-family: var(--font-merriweather), Georgia, serif; font-size: 3.25rem; line-height: 3.75rem; font-weight: 700; letter-spacing: -0.04em; }
+.ws-repair-stats .is-total dd { color: #c4281c; }
+.ws-repair-stats dt { margin-top: 0.75rem; font-size: 1.1875rem; line-height: 1.5rem; }
+
+/* W1 connected system. */
+.ws-connected .ws-display { font-size: 3rem; line-height: 3.5rem; }
+.ws-block { display: block; width: 100%; height: auto; border-radius: 6px; }
+.ws-banner { margin: 1.25rem 0 0; padding: 1.25rem 1.5rem; border-left: 3px solid #8a2433; border-radius: 4px; background: #ede6dc; font-family: var(--font-merriweather), Georgia, serif; font-size: 1.75rem; line-height: 2.25rem; font-weight: 800; font-stretch: 87%; text-align: center; }
+.ws-cross { margin: 1.75rem 0 0; }
+.ws-cross img { display: block; width: 100%; height: auto; }
+.ws-cross figcaption { margin-top: 1rem; font-size: 0.9375rem; text-align: center; color: #333; }
+.ws-callout { display: flex; align-items: center; gap: 2rem; margin-top: 1.5rem; padding: 1.25rem 2rem; border-radius: 6px; background: #ede6dc; }
+.ws-callout-icon { display: flex; flex: none; width: 4.75rem; height: 4.75rem; align-items: center; justify-content: center; border-radius: 50%; background: #0e6f80; color: var(--white); }
+.ws-callout-icon svg { width: 2.25rem; height: 2.25rem; }
+.ws-callout h3 { margin: 0; font-size: 2.25rem; line-height: 2.75rem; font-weight: 800; font-stretch: 87%; letter-spacing: -0.02em; }
+.ws-callout p { margin: 0.5rem 0 0; font-size: 1.25rem; line-height: 1.875rem; }
+.ws-source { margin: 1.25rem 0 0; font-size: 0.875rem; line-height: 1.25rem; }
+.ws-source a { color: #8a2433; text-decoration: underline; }
+
+/* W2 options. */
+.ws-options { padding-bottom: 2rem; }
+.ws-options-grid { display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 0.25rem; }
+.ws-options-text { padding: 0.75rem 1.5rem 0 max(4rem, (100vw - 87rem) / 2); }
+.ws-options .ws-display.is-large { margin-top: 1.75rem; }
+.ws-options-photo { display: block; width: 100%; height: 24rem; margin-top: 1.5rem; object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
+.ws-flow { display: grid; gap: 2.25rem; margin: 1.5rem max(4rem, (100vw - 87rem) / 2) 0 1rem; padding: 0; list-style: none; }
+.ws-flow-step { position: relative; display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem 1.75rem; border: 1px solid #e4dfd6; border-radius: 6px; background: var(--white); }
+.ws-flow-step + .ws-flow-step::before { position: absolute; top: -2rem; left: 50%; content: "↓"; font-size: 1.625rem; font-weight: 700; color: #8a2433; transform: translateX(-50%); }
+.ws-flow-step.is-1 { align-items: flex-start; }
+.ws-flow-number { display: flex; flex: none; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 50%; background: #8a2433; font-size: 1.5rem; font-weight: 700; color: var(--white); }
+.ws-flow-icon { display: flex; flex: none; width: 5.75rem; height: 5.75rem; align-items: center; justify-content: center; border-radius: 50%; font-size: 3rem; font-weight: 800; color: var(--white); }
+.ws-flow-icon svg { width: 2.75rem; height: 2.75rem; }
+.ws-flow-step.is-2 .ws-flow-icon { background: #147a6a; }
+.ws-flow-step.is-3 .ws-flow-icon { background: #e0201b; }
+.ws-flow-step.is-4 .ws-flow-icon { background: #f39a11; }
+.ws-flow-body { flex: 1; }
+.ws-flow-body h3 { margin: 0; font-family: var(--font-inter), sans-serif; font-size: 1.3125rem; line-height: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+.ws-flow-body p { margin: 0.5rem 0 0; font-size: 1.1875rem; line-height: 1.75rem; }
+.ws-flow-body.is-first { text-align: center; }
+.ws-flow-body.is-first h3 { padding-top: 0.375rem; text-align: left; }
+.ws-flow-circles { display: flex; justify-content: space-around; margin-top: 1.25rem; }
+.ws-flow-circles img { width: 8.75rem; height: 8.75rem; border-radius: 50%; object-fit: cover; }
+.ws-door { margin-top: 0; padding-block: 1.5rem 1.75rem; background: var(--white); }
+.ws-door .ws-display { margin-top: 0; }
+.ws-door p { margin: 0.75rem 0 0; font-size: 1.25rem; line-height: 1.75rem; }
+.ws-door-row { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.5rem; }
+.ws-door-note { flex: 1; margin: 0 !important; padding-left: 1.5rem; border-left: 1px solid #ddd; font-size: 1.0625rem !important; }
+.ws-door-exclusions { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+.ws-policy { padding-block: 2.5rem 3rem; }
+.ws-policy .ws-display { margin-top: 0; }
+.ws-policy-text { margin: 1.5rem 0 0; font-size: 1.5625rem; line-height: 2.25rem; }
+.ws-policy-source { margin: 1.25rem 0 0; font-size: 1.375rem; line-height: 2rem; color: #333; }
+.ws-policy-link { display: inline-block; margin-top: 1.25rem; font-size: 1.5rem; color: #8a2433; }
+.ws-policy-link:hover { text-decoration: underline; }
+
+/* W4 core conflict. */
+.ws-conflict { padding-top: 0; }
+.ws-conflict-title { margin: 0; padding: 2.75rem 1rem 2.25rem; background: #262524; font-size: 5.5rem; line-height: 6rem; font-weight: 800; font-stretch: 87%; letter-spacing: -0.03em; text-align: center; color: var(--white); }
+.ws-conflict-strip { display: block; width: 100%; height: 6.25rem; object-fit: cover; }
+.ws-conflict-intro { margin: 1.25rem 0 0; font-family: var(--font-merriweather), Georgia, serif; font-size: 2.625rem; line-height: 3rem; font-weight: 700; letter-spacing: -0.02em; }
+.ws-conflict-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.25rem; }
+.ws-conflict-card { padding: 1.25rem 1.5rem 1.5rem; border: 1px solid #e4dfd6; border-radius: 8px; background: var(--white); }
+.ws-conflict-head { display: flex; align-items: center; gap: 1.5rem; }
+.ws-conflict-icon { flex: none; width: 8.125rem; height: 8.125rem; object-fit: contain; }
+.ws-conflict-head h3 { flex: 1; margin: 0; padding: 1rem 1.5rem; border-radius: 4px; background: #8a2433; font-size: 2.125rem; line-height: 2.5rem; font-weight: 700; letter-spacing: -0.01em; color: var(--white); }
+.ws-conflict-card p { margin: 1.5rem 0 0 0.25rem; font-size: 1.75rem; line-height: 2.625rem; font-weight: 600; letter-spacing: -0.02em; }
+.ws-conflict-link { display: inline-block; margin: 1rem 0 0 0.25rem; padding: 0; border: 0; background: none; font: inherit; font-size: 1.625rem; font-weight: 600; color: #8a2433; text-decoration: underline; text-underline-offset: 4px; }
+.ws-conflict-closing { display: flex; align-items: center; justify-content: center; gap: 2.5rem; margin-top: 1.25rem; padding: 1rem 2rem; border-radius: 8px; background: #262524; }
+.ws-conflict-drop { width: 9rem; height: auto; border-radius: 50%; }
+.ws-conflict-closing p { margin: 0; font-family: var(--font-merriweather), Georgia, serif; font-size: 3.5rem; line-height: 4rem; font-weight: 800; font-stretch: 87%; letter-spacing: -0.02em; color: var(--white); }
+.ws-conflict-sources { margin: 1.25rem 0 0; font-size: 1.125rem; text-align: center; color: #333; }
+
+/* W5 comparison. */
+.ws-compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.ws-compare { overflow: hidden; border: 1px solid #e4dfd6; border-radius: 6px; background: var(--white); }
+.ws-compare-head { position: relative; display: flex; min-height: 7.875rem; align-items: center; gap: 1.5rem; padding: 0 1.5rem; color: var(--white); }
+.ws-compare.is-community .ws-compare-head { background: #8a2433; }
+.ws-compare.is-county .ws-compare-head { background: #262524; }
+.ws-compare-head > span { position: relative; z-index: 1; display: flex; flex: none; width: 4.875rem; height: 4.875rem; align-items: center; justify-content: center; border-radius: 50%; background: var(--white); color: #c4281c; }
+.ws-compare.is-county .ws-compare-head > span { color: #147a4a; }
+.ws-compare-head > span svg { width: 2.5rem; height: 2.5rem; }
+.ws-compare-head h3 { position: relative; z-index: 1; margin: 0; font-family: var(--font-inter), sans-serif; font-size: 1.75rem; line-height: 2.25rem; font-weight: 800; letter-spacing: -0.02em; }
+.ws-compare-photo { position: absolute; top: 0.375rem; right: 0; bottom: 0; width: 30%; height: calc(100% - 0.375rem); object-fit: cover; }
+.ws-compare ul { margin: 0; padding: 0 1.25rem 0.5rem; list-style: none; }
+.ws-compare li { display: flex; min-height: 4.75rem; align-items: center; gap: 1.5rem; border-bottom: 1px solid #e6e1d8; }
+.ws-compare li:last-child { border-bottom: 0; }
+.ws-compare-mark { display: flex; flex: none; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; margin-right: 0.5rem; border-radius: 50%; color: var(--white); }
+.ws-compare.is-community .ws-compare-mark { background: #e02d22; }
+.ws-compare.is-county .ws-compare-mark { background: #1d8a50; }
+.ws-compare-mark svg { width: 1.25rem; height: 1.25rem; }
+.ws-compare li p { margin: 0; padding-left: 1.5rem; border-left: 1px solid #ddd; font-size: 1.3125rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
+.ws-compare-cta { display: flex; min-height: 6.75rem; align-items: center; justify-content: center; gap: 1.75rem; margin-top: 1.25rem; border-radius: 6px; background: #ede6dc; font-family: var(--font-merriweather), Georgia, serif; font-size: 2.125rem; color: #2a2827; }
+.ws-compare-cta > span { display: flex; width: 4.5rem; height: 4.5rem; align-items: center; justify-content: center; border-radius: 50%; background: #0b2a5b; color: var(--white); }
+.ws-compare-cta > span svg { width: 2.25rem; height: 2.25rem; }
+.ws-compare-cta:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* W7 evidence + what's next. */
+.ws-evidence { padding-bottom: 0; }
+.ws-evidence-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); align-items: start; gap: 3rem; padding-left: 2.75rem; }
+.ws-evidence-head .ws-title { margin-top: 0.75rem; }
+.ws-evidence-head p { margin: 1.75rem 0 0; font-size: 1.25rem; line-height: 1.75rem; }
+.ws-evidence-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; width: min(100% - 4rem, 90rem); margin: 1.5rem auto 0; padding: 0; list-style: none; }
+.ws-evidence-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e4dfd6; border-radius: 6px; background: var(--white); }
+.ws-evidence-photo { display: block; width: 100%; height: 7.125rem; object-fit: cover; }
+.ws-evidence-title { display: flex; gap: 0.75rem; padding: 1rem 1rem 0; }
+.ws-evidence-title > span { display: flex; flex: none; width: 3.875rem; height: 3.875rem; align-items: center; justify-content: center; border-radius: 50%; color: var(--white); }
+.ws-evidence-title svg { width: 1.875rem; height: 1.875rem; }
+.ws-evidence-card.is-septic .ws-evidence-title > span { background: #1a73c4; }
+.ws-evidence-card.is-repair .ws-evidence-title > span { background: #c4281c; }
+.ws-evidence-card.is-maps .ws-evidence-title > span { background: #1d6b3d; }
+.ws-evidence-card.is-records .ws-evidence-title > span { background: #f39a11; }
+.ws-evidence-card.is-policies .ws-evidence-title > span { background: #5b2a8a; }
+.ws-evidence-title h3 { margin: 0.375rem 0 0; font-family: var(--font-inter), sans-serif; font-size: 1.3125rem; line-height: 1.5rem; font-weight: 700; }
+.ws-evidence-title p { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.25rem; }
+.ws-evidence-card dl { display: flex; flex: 1; flex-direction: column; margin: 1.75rem 1rem 0; font-size: 0.9375rem; line-height: 1.375rem; }
+.ws-evidence-card dl > div { display: grid; grid-template-columns: 4rem 1fr; gap: 0.25rem; margin-bottom: 0.75rem; }
+.ws-evidence-card dt { font-weight: 700; }
+.ws-evidence-card .is-finding { min-height: 9.5rem; margin-bottom: 1.5rem; }
+.ws-evidence-card .is-finding dt { color: #8a2433; }
+.ws-evidence-card .is-meta { padding-top: 1rem; border-top: 1px solid #e6e1d8; }
+.ws-evidence-action { display: flex; align-items: center; gap: 0.625rem; margin: auto 1rem 1rem; padding: 1.25rem 0 0; border: 0; border-top: 1px solid #e6e1d8; background: none; font: inherit; font-size: 0.9375rem; font-weight: 700; color: #8a2433; text-align: left; }
+.ws-evidence-action svg { width: 1.375rem; height: 1.375rem; color: #2a4f9a; }
+.ws-evidence-action:hover { text-decoration: underline; }
+.ws-next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 1.5rem; background: var(--white); }
+.ws-next-copy { padding: 1.5rem 2rem 1.5rem max(4rem, (100vw - 87rem) / 2); }
+.ws-next .ws-kicker { margin-top: 0; }
+.ws-next .ws-kicker-label { color: #555; }
+.ws-next .ws-title { padding-left: 5.375rem; }
+.ws-next .ws-intro { padding-left: 5.375rem; }
+.ws-next .ws-button { margin: 1.25rem 0 0 5.375rem; }
+.ws-next-photo { display: block; width: 100%; height: 100%; max-height: 22rem; object-fit: cover; }
+
+/* Below 1280 px: stack two-column sections (proposed tablet layout — no reference). */
+@media (max-width: 79.999rem) {
+  .ws-wrap, .ws-wrap.is-wide, .ws-evidence-cards { width: min(100% - 4rem, 87rem); }
+  .ws-break { display: none; }
+  .ws-hero-grid, .ws-two, .ws-two.is-repairs, .ws-two.is-connected, .ws-options-grid, .ws-evidence-head, .ws-next { grid-template-columns: minmax(0, 1fr); }
+  .ws-hero-copy, .ws-options-text, .ws-next-copy { padding-inline: 2rem; }
+  .ws-flow { margin-inline: 2rem; }
+  .ws-map.is-small { margin-top: 1.5rem; }
+  .ws-steps { grid-template-columns: minmax(0, 1fr); }
+  .ws-steps-arrow { display: none; }
+  .ws-menu ul, .ws-menu.is-issues ul, #connected-system .ws-menu ul, #water-wastewater-options .ws-menu ul, #community-plan-vs-county .ws-menu ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws-evidence-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ws-evidence-head { padding-left: 0; gap: 0; }
+  .ws-compare-grid, .ws-conflict-cards { grid-template-columns: minmax(0, 1fr); }
+  .ws-conflict-title { font-size: 3.75rem; line-height: 4.25rem; }
+  .ws-conflict-closing p { font-size: 2.5rem; line-height: 3rem; }
+  .ws-door-row { flex-wrap: wrap; }
+  .ws-next .ws-title, .ws-next .ws-intro { padding-left: 0; }
+  .ws-next .ws-button { margin-left: 0; }
+}
+
+/* Phone below 640 px (proposed layout — no reference). */
+@media (max-width: 39.999rem) {
+  .ws-wrap, .ws-wrap.is-wide, .ws-evidence-cards { width: calc(100% - 3rem); }
+  .ws-hero-copy, .ws-options-text, .ws-next-copy { padding-inline: 1.5rem; }
+  .ws-flow { margin-inline: 1.5rem; }
+  .ws-title, .ws-hero-title { font-size: 2.125rem; line-height: 2.5rem; }
+  .ws-display, .ws-display.is-large, .ws-connected .ws-display { font-size: 2.125rem; line-height: 2.375rem; }
+  .ws-display.is-medium { font-size: 1.75rem; line-height: 2rem; }
+  .ws-intro, .ws-intro.is-small, .ws-hero-intro { font-size: 1.0625rem; line-height: 1.625rem; }
+  .ws-kicker-icon { width: 3rem; height: 3rem; }
+  .ws-kicker-icon svg { width: 1.5rem; height: 1.5rem; }
+  .ws-kicker-text { font-size: 1.125rem; line-height: 1.5rem; }
+  .ws-message, .ws-hero-message { padding: 1rem 1.25rem; font-size: 1.25rem; line-height: 1.75rem; text-align: left; }
+  .ws-step-circle { width: 5.5rem; height: 5.5rem; }
+  .ws-menu ul, .ws-menu.is-issues ul, #connected-system .ws-menu ul, #water-wastewater-options .ws-menu ul, #community-plan-vs-county .ws-menu ul { grid-template-columns: minmax(0, 1fr); }
+  .ws-stat-card { grid-template-columns: minmax(0, 1fr); }
+  .ws-stat-main { padding: 0 0 1rem; border-right: 0; border-bottom: 1px solid #e4dfd6; }
+  .ws-stat-groups { padding: 1rem 0 0; }
+  .ws-stat-groups li { grid-template-columns: 4rem minmax(0, 1fr); }
+  .ws-repair-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0; }
+  .ws-repair-stats > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ws-repair-stats dd { font-size: 2.5rem; line-height: 3rem; }
+  .ws-banner { font-size: 1.25rem; line-height: 1.625rem; }
+  .ws-callout { flex-direction: column; align-items: flex-start; padding: 1.25rem; }
+  .ws-callout h3 { font-size: 1.625rem; line-height: 2rem; }
+  .ws-options-photo { height: 14rem; }
+  .ws-flow-step { flex-wrap: wrap; padding: 1.25rem; }
+  .ws-flow-step.is-1 { flex-direction: column; }
+  .ws-flow-step { min-width: 0; }
+  .ws-flow-step:not(.is-1) .ws-flow-body { flex-basis: 100%; }
+  .ws-flow-body h3 { font-size: 1.125rem; line-height: 1.5rem; overflow-wrap: anywhere; }
+  .ws-flow-step.is-1 { align-items: stretch; }
+  .ws-flow-step.is-1 .ws-flow-number { align-self: flex-start; }
+  .ws-flow-icon { width: 3.75rem; height: 3.75rem; font-size: 2rem; }
+  .ws-flow-icon svg { width: 1.75rem; height: 1.75rem; }
+  .ws-flow-circles { gap: 0.5rem; }
+  .ws-flow-circles img { width: 4rem; height: 4rem; }
+  .ws-flow-body { min-width: 0; }
+  .ws-policy-text { font-size: 1.1875rem; line-height: 1.75rem; }
+  .ws-policy-source { font-size: 1rem; line-height: 1.5rem; }
+  .ws-policy-link { font-size: 1.125rem; }
+  .ws-conflict-title { font-size: 2.5rem; line-height: 3rem; }
+  .ws-conflict-intro { font-size: 1.5rem; line-height: 2rem; }
+  .ws-conflict-head { flex-direction: column; align-items: flex-start; }
+  .ws-conflict-icon { width: 4.5rem; height: 4.5rem; }
+  .ws-conflict-head h3 { font-size: 1.5rem; line-height: 1.875rem; }
+  .ws-conflict-card p { font-size: 1.1875rem; line-height: 1.75rem; }
+  .ws-conflict-link { font-size: 1.125rem; }
+  .ws-conflict-closing { flex-direction: column; gap: 1rem; padding: 1.25rem; }
+  .ws-conflict-drop { width: 5rem; }
+  .ws-conflict-closing p { font-size: 1.875rem; line-height: 2.25rem; text-align: center; }
+  .ws-compare-head h3 { font-size: 1.25rem; line-height: 1.625rem; }
+  .ws-compare-head > span { width: 3.25rem; height: 3.25rem; }
+  .ws-compare-photo { display: none; }
+  .ws-compare li p { font-size: 1.0625rem; line-height: 1.5rem; }
+  .ws-compare-cta { flex-wrap: wrap; gap: 1rem; padding: 1.25rem; font-size: 1.375rem; text-align: center; }
+  .ws-evidence-cards { grid-template-columns: minmax(0, 1fr); }
+  .ws-evidence-card .is-finding { min-height: 0; }
+  .ws-button { white-space: normal; }
+}
+
+#community-plan-vs-county .ws-title { max-width: none; }
+.ws-evidence-card dl { font-size: 0.875rem; line-height: 1.3125rem; }
+.ws-evidence-card dl > div { grid-template-columns: 3.625rem 1fr; }
+.ws-evidence-title h3 { font-size: 1.1875rem; }
+
+/* Version 2 (walkthrough p. 18–19): map notes and the 806-record caveats. */
+.ws-map-figure { min-width: 0; margin: 0; }
+.ws-map-figure figcaption { margin-top: 0.625rem; font-size: 0.875rem; line-height: 1.25rem; color: #55524c; }
+.ws-caveats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.ws-caveats p { margin: 0; padding: 1.25rem; border: 1px solid #e4dfd6; border-radius: 6px; background: #fdfbf7; font-size: 1.125rem; line-height: 1.625rem; }
+@media (max-width: 68.749rem) { .ws-caveats { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phone viewers and text legends (blueprint, Water current phone behavior below 600 px). */
+.ws-legend { display: none; }
+@media (max-width: 37.499rem) {
+  .ws-section .map-viewer-button.is-phone-only { display: flex; margin: 0.75rem 0 0 auto; }
+  .ws-cross .map-viewer-button.is-phone-only { margin-inline: auto 1rem; }
+  .ws-legend { display: block; margin-top: 1rem; padding: 1rem; border: 1px solid #ddd6cb; border-radius: 6px; background: var(--white); font-size: 1rem; line-height: 1.375rem; }
+  .ws-legend p { margin: 0; }
+  .ws-legend-boundary { display: flex; align-items: center; gap: 0.625rem; }
+  .ws-legend-boundary span { flex: none; width: 1.5rem; height: 1rem; border: 2px solid #c8444f; border-radius: 2px; background: #fbdcdc; }
+  .ws-legend-title { margin-top: 0.75rem !important; font-weight: 700; }
+  .ws-legend ul { display: grid; gap: 0.375rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+  .ws-legend li { display: flex; align-items: center; gap: 0.625rem; }
+  .ws-legend li span { flex: none; width: 0.875rem; height: 0.875rem; border-radius: 50%; }
+  .ws-legend.is-concentration .is-known span { background: #0f7a78; }
+  .ws-legend.is-concentration .is-likely span { background: #e0ae45; }
+  .ws-legend.is-concentration .is-somewhat span { background: #b0431d; }
+  .ws-legend.is-repairs .is-known span { background: #c04a42; }
+  .ws-legend.is-repairs .is-likely span { background: #e0ae45; }
+  .ws-legend.is-repairs .is-somewhat span { background: #2f8f8c; }
+}
+
+/* Water current phone reference, 390 px. */
+@media (max-width: 39.999rem) {
+  .ws-intro, .ws-intro.is-small, .ws-hero-intro { line-height: 1.5rem; }
+  .ws-kicker-icon { width: 3.625rem; height: 3.625rem; }
+  .ws-kicker-icon svg { width: 1.75rem; height: 1.75rem; }
+  .ws-steps { gap: 1.75rem; }
+  .ws-steps-arrow { display: block; top: -1.625rem; left: 1.875rem; width: 1.5rem; height: 1.5rem; transform: rotate(90deg); }
+  .ws-step-title { font-size: 1.0625rem; line-height: 1.375rem; }
+  .ws-steps p { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.25rem; }
+  .ws-message, .ws-hero-message { padding: 0.875rem 1.25rem; font-size: 1.125rem; line-height: 1.5rem; }
+  .ws-hero-message { text-align: center; }
+  .ws-menu-link, .ws-hero .ws-menu-link { min-height: 4.5rem; gap: 0.875rem; padding: 0.5rem 0.875rem; }
+  .ws-menu-icon { width: 3.25rem; height: 3.25rem; }
+  .ws-menu-text { font-size: 1rem; line-height: 1.375rem; }
+  .ws-stat-card { padding: 1.25rem 1rem 1rem; }
+  .ws-stat-total { font-size: 3.25rem !important; line-height: 3.75rem !important; }
+  .ws-stat-main p:not(.ws-stat-total) { font-size: 1rem; line-height: 1.375rem; }
+  .ws-stat-groups { gap: 0.5rem; }
+  .ws-stat-groups li { grid-template-columns: 4rem minmax(0, 1fr); gap: 0.875rem; font-size: 0.875rem; }
+  .ws-stat-groups strong { font-size: 1.5rem; }
+  .ws-stat-summary { margin-top: 1rem; padding-top: 1rem; font-size: 1rem; line-height: 1.5rem; }
+  .ws-stat-summary strong { font-size: 1.5rem; }
+  .ws-legend { padding: 0.875rem 1rem; font-size: 0.875rem; line-height: 1.25rem; }
+}
+
+@media (max-width: 39.999rem) {
+  .ws-door p { font-size: 1.0625rem; line-height: 1.5rem; }
+  .ws-door-row { flex-direction: column; align-items: stretch; gap: 1rem; margin-top: 1rem; }
+  .ws-door-row .ws-button { justify-content: center; width: 100%; }
+  .ws-door-note { padding-left: 1.25rem; font-size: 1rem !important; }
+  .ws-door-exclusions { align-items: stretch; text-align: center; }
+  .ws-repair-stats dd { font-size: 2.25rem; line-height: 2.75rem; }
+  .ws-repair-stats dt { margin-top: 0.375rem; font-size: 1rem; line-height: 1.3125rem; }
+  .ws-evidence-head p { font-size: 1.0625rem; line-height: 1.5rem; }
+  .ws-evidence-card dl, .ws-evidence-card dt, .ws-evidence-card dd { font-size: 0.8125rem; line-height: 1.21875rem; }
+}
+
+/* Water 390 px reference: conflict cards, flow, comparison heads with their photos. */
+@media (max-width: 39.999rem) {
+  .ws-flow-step.is-1 { gap: 0.75rem; }
+  .ws-flow-body.is-first h3 { margin: -3.5rem 0 0 3.5rem; padding-top: 0; }
+  .ws-flow-body p { font-size: 1.0625rem; line-height: 1.5rem; }
+  .ws-conflict-card { padding: 1rem; }
+  .ws-conflict-head { flex-direction: row; align-items: center; gap: 0.75rem; }
+  .ws-conflict-head h3 { padding: 0.625rem 0.875rem; font-size: 1.375rem; line-height: 1.625rem; }
+  .ws-conflict-card p { margin-top: 1rem; font-size: 1.125rem; line-height: 1.625rem; }
+  .ws-conflict-sources { font-size: 0.9375rem; line-height: 1.1875rem; }
+  .ws-callout p { font-size: 1.0625rem; line-height: 1.5rem; }
+  .ws-compare-head { min-height: 0; gap: 0.75rem; padding: 7rem 1rem 0.75rem; }
+  .ws-compare-photo { display: block; width: 59%; height: 6.25rem; bottom: auto; }
+  .ws-compare ul { padding-inline: 0.875rem; }
+  .ws-compare li { gap: 0.75rem; min-height: 4.25rem; }
+  .ws-compare-mark { width: 2.25rem; height: 2.25rem; margin-right: 0; }
+  .ws-compare li p { padding-left: 0.75rem; font-size: 1rem; line-height: 1.4375rem; }
+  .ws-next .ws-button { justify-content: center; width: 100%; min-height: 3.875rem; padding-inline: 1rem; text-align: center; }
+}
+
+/* W2 approved credit under the Lake Rogers photograph. */
+.ws-options-figure { margin: 0; }
+.ws-options-figure figcaption { margin: 0.25rem 0 0; padding-left: max(4rem, (100vw - 87rem) / 2); font-size: 0.75rem; line-height: 1rem; color: #555; }
+@media (max-width: 79.999rem) {
+  .ws-options-figure figcaption { padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* R2 approved menu: colored labels and circled arrows, all widths. */
+#septic-repairs .ws-menu-link { border-color: transparent; box-shadow: 0 1px 4px rgb(0 0 0 / 0.1); }
+#septic-repairs .ws-menu-link.is-current { border-color: transparent; background: #fdecec; }
+#septic-repairs .ws-menu-text > span:last-child { font-weight: 600; }
+#septic-repairs .ws-menu-number { color: inherit; }
+#septic-repairs .ws-menu li { color: var(--charcoal); }
+#septic-repairs .ws-menu-arrow { width: 2.25rem; height: 2.25rem; padding: 0.375rem; border: 2px solid currentColor; border-radius: 50%; }
+#septic-repairs .ws-menu li:nth-child(1) .ws-menu-text { color: #16707c; }
+#septic-repairs .ws-menu li:nth-child(1) .ws-menu-arrow, #septic-repairs .ws-menu li:nth-child(4) .ws-menu-arrow { color: #16707c; }
+#septic-repairs .ws-menu li:nth-child(2) .ws-menu-text, #septic-repairs .ws-menu li:nth-child(2) .ws-menu-arrow { color: #b8301e; }
+#septic-repairs .ws-menu li:nth-child(3) .ws-menu-arrow { color: #0b2a5b; }
+#septic-repairs .ws-menu li:nth-child(5) .ws-menu-arrow { color: #12592f; }
+#septic-repairs .ws-menu li:nth-child(6) .ws-menu-arrow, #septic-repairs .ws-menu li:nth-child(6) .ws-menu-number { color: #6e7075; }
+#septic-repairs .ws-crumbs { font-weight: 400; }
+#septic-repairs .ws-kicker-label { font-weight: 700; }
+
+/* Water 390 px reference: spacing, headline wrapping and the Left Out band. */
+@media (max-width: 39.999rem) {
+  .ws-section { padding-block: 0.75rem 1rem; }
+  .ws-crumbs { display: block; font-size: 0.75rem; line-height: 1.125rem; letter-spacing: 0; }
+  .ws-crumbs > span[aria-hidden] { margin-inline: 0.625rem; }
+  .ws-kicker { gap: 0.875rem; margin-top: 0.625rem; }
+  .ws-hero-label { font-size: 1.25rem; }
+  .ws-hero-title { margin-top: 0.625rem; line-height: 2.375rem; }
+  .ws-hero-intro, .ws-intro, .ws-intro.is-small { margin-top: 0.5rem; }
+  .ws-hero .ws-button { min-height: 2.625rem; margin-top: 1rem; padding-inline: 0.875rem; font-size: 1rem; }
+  .ws-hero-figure figcaption { margin: 0.375rem 1.5rem 0; font-size: 0.8125rem; line-height: 1.125rem; }
+  .ws-title { margin-top: 0.625rem; line-height: 2.375rem; }
+  .ws-title.is-wide, .ws-display { text-wrap: wrap; }
+  .ws-two, .ws-two.is-repairs, .ws-two.is-connected { gap: 1.25rem; }
+  .ws-map, .ws-map.is-small { margin-top: 0; }
+  .ws-map-figure figcaption { font-size: 0.8125rem; line-height: 1.125rem; }
+  .ws-stat-groups { gap: 0; }
+  .ws-stat-groups strong { line-height: 1.875rem; }
+  .ws-repair-stats { margin-top: 1.25rem; padding-block: 1rem; }
+  .ws-repair-stats dt { margin-top: 0.25rem; font-size: 1rem; line-height: 1.3125rem; }
+  .ws-display, .ws-display.is-large, .ws-connected .ws-display { margin-top: 0.75rem; font-size: 1.875rem; line-height: 2.125rem; font-stretch: 100%; letter-spacing: -0.015em; }
+  .ws-display.is-large { font-size: 2rem; line-height: 2.375rem; }
+  .ws-display.is-medium, .ws-display.is-small { font-size: 1.6875rem; line-height: 1.9375rem; font-stretch: 100%; letter-spacing: -0.015em; }
+  .ws-options .ws-display br { display: none; }
+  .ws-options .ws-display span + span::before { content: " "; }
+  .ws-options-photo { height: 11.25rem; margin-top: 1rem; }
+  .ws-options-figure figcaption { padding-inline: 1.5rem; font-size: 0.8125rem; line-height: 1.0625rem; }
+  .ws-flow { gap: 1.75rem; margin-top: 1rem; }
+  .ws-flow-step + .ws-flow-step::before { top: -1.625rem; }
+  .ws-door { padding-block: 1rem 1.25rem; }
+  .ws-door-row { gap: 0.75rem; margin-top: 0.75rem; }
+  .ws-door .ws-button { min-height: 2.875rem; }
+  .ws-policy { padding-block: 1.5rem 1.25rem; }
+  .ws-policy-text { margin-top: 1rem; font-size: 1.125rem; line-height: 1.625rem; }
+  .ws-policy-source { margin-top: 1rem; font-size: 0.9375rem; line-height: 1.375rem; }
+  .ws-policy-link { margin-top: 0.75rem; font-size: 1.0625rem; }
+  .ws-conflict-title { padding: 1rem 0.75rem; font-size: 2.25rem; line-height: 2.625rem; font-stretch: 100%; }
+  .ws-conflict-strip { height: 1.5rem; }
+  .ws-conflict-intro { margin-top: 1rem; font-size: 1.375rem; line-height: 1.6875rem; }
+  .ws-conflict-cards { gap: 1rem; margin-top: 1rem; }
+  .ws-conflict-icon { width: 4.25rem; height: 4.25rem; }
+  .ws-conflict-head h3 { font-size: 1.25rem; line-height: 1.4375rem; }
+  .ws-conflict-closing { gap: 0.5rem; margin-top: 1rem; padding: 1rem; }
+  .ws-conflict-drop { width: 4.75rem; }
+  .ws-conflict-closing p { font-size: 1.625rem; line-height: 1.8125rem; font-stretch: 100%; }
+  .ws-conflict-sources { margin-top: 0.75rem; }
+  .ws-compare-head h3 { font-size: 1.1875rem; line-height: 1.5rem; }
+  .ws-evidence-photo { height: 6.5rem; }
+  .ws-evidence-title > span { width: 3.5rem; height: 3.5rem; }
+  .ws-evidence-title h3 { font-size: 1.125rem; line-height: 1.375rem; }
+  .ws-evidence-title p { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.25rem; }
+  .ws-evidence-card dl { margin-top: 1rem; font-size: 0.8125rem; line-height: 1.1875rem; }
+  .ws-evidence-card dl > div { margin-bottom: 0.375rem; }
+  .ws-evidence-card .is-finding { margin-bottom: 0.625rem; }
+}
+@media (max-width: 39.999rem) {
+  .ws-banner { padding-inline: 0.625rem; font-size: 1.1875rem; line-height: 1.5rem; }
+  .ws-callout-icon { width: 4rem; height: 4rem; }
+  .ws-next .ws-title { padding-left: 0; font-size: 1.6875rem; line-height: 2rem; letter-spacing: -0.02em; }
+}
+
+/* Water desktop: the 2 November references are native 1536 px captures, so the type and spacing
+   scaled up from the older narrower canvases come back to the walkthrough's size. */
+@media (min-width: 80rem) {
+  .ws-section { padding-block: 1rem 1.5rem; }
+  .ws-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 39.5rem); }
+  .ws-kicker { gap: 0.875rem; margin-top: 0.75rem; }
+  .ws-kicker-icon { width: 3.75rem; height: 3.75rem; }
+  .ws-kicker-icon svg { width: 1.75rem; height: 1.75rem; }
+  .ws-kicker-label { font-size: 1rem; line-height: 1.375rem; }
+  .ws-kicker-text { font-size: 1.1875rem; line-height: 1.5rem; }
+  .ws-hero-label { font-size: 1.25rem; }
+  .ws-kicker.is-hero { margin-top: 0.75rem; }
+  .ws-hero-title { margin-top: 1.25rem; font-size: 2.625rem; line-height: 3rem; }
+  .ws-hero-intro { max-width: 32rem; margin-top: 0.75rem; font-size: 1rem; line-height: 1.5rem; }
+  .ws-hero .ws-button { min-height: 2.75rem; margin-top: 1rem; font-size: 1rem; }
+  .ws-hero-figure figcaption { margin-top: 0.25rem; font-size: 0.75rem; }
+  .ws-step-circle { width: 7.5rem; height: 7.5rem; }
+  .ws-step-title { font-size: 1.0625rem; }
+  .ws-steps p { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.25rem; }
+  .ws-hero-message { padding: 1rem 2rem; font-size: 1.375rem; line-height: 1.8125rem; }
+  .ws-menu-link, .ws-hero .ws-menu-link { min-height: 4.5rem; }
+  .ws-menu-text { font-size: 1rem; line-height: 1.375rem; }
+  .ws-title { margin-top: 0.875rem; font-size: 2.875rem; line-height: 3.125rem; }
+  .ws-title.is-wide { max-width: none; }
+  .ws-title.is-small { font-size: 2.25rem; line-height: 2.75rem; }
+  .ws-intro, .ws-intro.is-small { margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.5rem; }
+  .ws-stat-card { width: 32rem; margin-top: 1rem; padding: 1.25rem 1.25rem 1rem; }
+  .ws-stat-total { font-size: 3.125rem !important; line-height: 3.5rem !important; }
+  .ws-stat-main p { font-size: 0.9375rem; line-height: 1.25rem; }
+  .ws-stat-groups { gap: 0.375rem; padding-left: 1.5rem; }
+  .ws-stat-groups li { grid-template-columns: 3.5rem max-content; gap: 0.75rem; font-size: 0.875rem; }
+  .ws-stat-groups strong { font-size: 1.625rem; }
+  .ws-stat-summary { font-size: 0.9375rem; line-height: 1.375rem; }
+  .ws-stat-summary strong { font-size: 1.375rem; }
+  .ws-message { max-width: none; margin-top: 1rem; padding: 0.875rem 1.75rem; font-size: 1.375rem; line-height: 1.875rem; }
+  #septic-concentration .ws-message { padding-right: 16rem; }
+  .ws-menu { margin-top: 0.875rem; }
+  .ws-two.is-repairs { grid-template-columns: minmax(0, 55rem) minmax(0, 29.75rem); }
+  .ws-map.is-small { margin-top: 0; }
+  .ws-map-figure figcaption { margin-top: 0.375rem; font-size: 0.8125rem; line-height: 1.125rem; }
+  .ws-repair-stats { margin-top: 1.25rem; padding-block: 1rem; }
+  .ws-repair-stats dd { font-size: 2.75rem; line-height: 3.25rem; }
+  .ws-repair-stats dt { margin-top: 0.25rem; font-size: 1rem; line-height: 1.3125rem; }
+  .ws-caveats { margin-top: 1rem; }
+  .ws-caveats p { padding: 1rem 1.25rem; font-size: 1.1875rem; line-height: 1.75rem; }
+  .ws-two.is-connected { grid-template-columns: minmax(0, 33rem) minmax(0, 50.5rem); }
+  .ws-connected .ws-display, .ws-display { margin-top: 0.75rem; font-size: 2.75rem; line-height: 2.875rem; }
+  .ws-display.is-medium { font-size: 2.25rem; line-height: 2.5rem; }
+  .ws-display.is-large { margin-top: 0.875rem; font-size: 3.375rem; line-height: 3.4375rem; }
+  .ws-cross { width: min(100% - 8rem, 84rem); margin: 0.875rem auto 0; }
+  .ws-cross figcaption { margin-top: 0.5rem; font-size: 0.8125rem; }
+  .ws-callout { gap: 1.5rem; margin-top: 0.875rem; padding: 0.875rem 1.75rem; }
+  .ws-callout h3 { font-size: 2rem; line-height: 2.25rem; }
+  .ws-callout p { margin-top: 0.25rem; font-size: 1.0625rem; line-height: 1.5rem; }
+  .ws-options-photo { height: 19.25rem; margin-top: 0.75rem; }
+  .ws-flow { gap: 1.5rem; margin-top: 0.75rem; }
+  .ws-flow-step { padding: 0.875rem 1.5rem; }
+  .ws-flow-step + .ws-flow-step::before { top: -1.5rem; font-size: 1.25rem; }
+  .ws-door { padding-block: 1rem 1.25rem; }
+  .ws-door p { font-size: 1.0625rem; line-height: 1.5rem; }
+  .ws-door-note { font-size: 0.9375rem !important; }
+  .ws-policy { padding-block: 1.5rem 5rem; }
+  .ws-policy-text { margin-top: 1rem; font-size: 1.375rem; line-height: 2rem; }
+  .ws-policy-source { margin-top: 0.75rem; font-size: 1.125rem; line-height: 1.75rem; }
+  .ws-policy-link { margin-top: 1rem; font-size: 1.25rem; }
+  .ws-compare-cta { min-height: 6rem; margin-top: 1rem; }
+  .ws-compare li { min-height: 3.5rem; }
+  .ws-evidence-head .ws-title { font-size: 2.5rem; line-height: 3rem; }
+  .ws-evidence-head p { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.5rem; }
+  .ws-evidence-cards { margin-top: 1rem; }
+  .ws-evidence-title { padding-top: 0.75rem; }
+  .ws-evidence-title > span { width: 3.25rem; height: 3.25rem; }
+  .ws-evidence-title svg { width: 1.5rem; height: 1.5rem; }
+  .ws-evidence-title h3 { font-size: 1.125rem; line-height: 1.375rem; }
+  .ws-evidence-title p { margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.125rem; }
+  .ws-evidence-card dl { margin-top: 1rem; font-size: 0.8125rem; line-height: 1.1875rem; }
+  .ws-evidence-card dl > div { margin-bottom: 0.375rem; }
+  .ws-evidence-card .is-finding { min-height: 8.5rem; margin-bottom: 0.625rem; }
+  .ws-next { margin-top: 1rem; }
+  .ws-next-copy { padding-block: 1rem; }
+  .ws-next .ws-title { font-size: 2.25rem; line-height: 2.75rem; }
+  .ws-next-photo { max-height: 16.5rem; }
+}
+
+/* Water desktop, second pass against the walkthrough: headline wrapping and row heights. */
+@media (min-width: 80rem) {
+  .ws-hero-title { max-width: 33rem; }
+  .ws-hero-message { padding-inline: 12rem; }
+  #septic-concentration .ws-title { max-width: 30rem; }
+  #septic-repairs .ws-title { font-size: 2.625rem; line-height: 3rem; }
+  .ws-stat-groups li { gap: 1rem; }
+  .ws-two.is-connected { grid-template-columns: minmax(0, 28.5rem) minmax(0, 50.5rem); }
+  .ws-connected .ws-message, #connected-system .ws-message { font-size: 1.25rem; line-height: 1.75rem; }
+  .ws-intro.is-small { font-size: 1.125rem; line-height: 1.6875rem; }
+  #community-plan-vs-county .ws-title { font-size: 3.125rem; line-height: 3.5rem; }
+  .ws-compare li { min-height: 4rem; }
+  .ws-evidence-head .ws-title { font-size: 2.75rem; line-height: 3.125rem; }
+}
+@media (min-width: 80rem) {
+  #septic-concentration .ws-title { max-width: 27rem; }
+  #connected-system .ws-display { max-width: 24.5rem; }
+  .ws-banner { padding: 0.875rem 1.25rem; font-size: 1.1875rem; line-height: 1.625rem; }
+}
+
+/* D-038, walkthrough p. 20: the question headline runs in two wide lines in regular-width Merriweather. */
+@media (min-width: 80rem) {
+  #connected-system h3.ws-display { max-width: none; font-size: 2.375rem; line-height: 2.75rem; font-stretch: 100%; letter-spacing: -0.01em; }
+}
+/* D-038, walkthrough p. 21: smaller step copy, so step 2 stays on two lines. */
+@media (min-width: 80rem) {
+  .ws-flow-body h3 { font-size: 1.1875rem; line-height: 1.5rem; }
+  .ws-flow-body p { font-size: 1.0625rem; line-height: 1.5rem; }
+  .ws-flow-circles img { width: 8.25rem; height: 8.25rem; }
+}
+/* D-038: the walkthrough canvas is 1536 px. On wider screens the full-bleed Left Out band and the
+   What's Next block keep that composition, centred, instead of stretching to the screen edge. */
+@media (min-width: 96.0625rem) {
+  .ws-conflict, .ws-next { max-width: 96rem; margin-inline: auto; }
+  .ws-next-copy { padding-left: 4.5rem; }
+}
+/* D-038, walkthrough p. 25: What's Next copy lines up with the kicker label and the footer follows directly. */
+@media (min-width: 80rem) {
+  .ws-next .ws-title, .ws-next .ws-intro { padding-left: 4.625rem; }
+  .ws-next .ws-button { margin-left: 4.625rem; }
+  .ws-section.ws-evidence { padding-bottom: 0; }
+}
