@@ -1,7 +1,7 @@
 # Safer Communities United
 
 Website for Safer Communities United, Keystone–Odessa. It explains the community's key issues (roads and
-safety, water and septic, growth and daily life), shows the evidence behind them, compares the two plans and
+safety, water and septic, growth and daily life), shows the evidence behind them and compares the two plans and
 invites residents to take action.
 
 | | Address |
